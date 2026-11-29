@@ -20,7 +20,7 @@ Use Node 22.13 or later. Run `npm ci`, then `npm run dev`.
 
 After editing the page, run `npm run build:pages` and commit the changed source **and** generated `index.html` / `site-assets/`. Open a PR with the changes; after merging to `main`, the existing GitHub Pages deployment publishes these files. The build prerenders the landing page, so its content is present before JavaScript loads. Assets use the `/OutRN/` base path.
 
-`app/page.tsx` composes the page and `app/globals.css` styles it; every color, size and radius is a token at the top of that file. `app/phone-demo.tsx` is the phone in the hero, `app/right-now.tsx` is the live demo, `app/feasibility.ts` holds its example places and clock arithmetic, and `app/waitlist-form.tsx` is the Formspree form. `web/` contains the browser entry, prerender entry, and configuration. Older server prototype files remain in the repository but are not imported by the Pages build. [docs/DESIGN.md](docs/DESIGN.md) records the design decisions.
+`app/page.tsx` composes the page and `app/globals.css` styles it; every color, size and radius is a token at the top of that file. `app/phone-demo.tsx` is the phone in the hero, `app/right-now.tsx` is the live demo, `app/steps.tsx` is the three steps and their scroll scene, `app/feasibility.ts` holds its example places and clock arithmetic, and `app/waitlist-form.tsx` is the Formspree form. `web/` contains the browser entry, prerender entry, and configuration. Older server prototype files remain in the repository but are not imported by the Pages build. [docs/DESIGN.md](docs/DESIGN.md) records the design decisions.
 
 OutRN is always free to use. Opening the app will surface at least three worthwhile nearby options immediately; time and budget filters are optional. Prices on the example picks refer to venue or activity costs, not an OutRN fee.
 
@@ -37,7 +37,9 @@ The section's heading is the visitor's own situation ("It's 9:42 PM on Wednesday
 
 To change the examples, edit the `places` list in `app/feasibility.ts`. Plans are built in `allPlans`, scored in `makePlan` and ordered in `recommend`, all in that file.
 
-The only motion that plays by itself is the headline and phone settling in on load. Everything else answers a tap, and all of it is off under `prefers-reduced-motion`.
+The page has one scroll scene. On a wide window the three-steps section pins while a phone acts the three taps out beside the list, then drops away and leaves the street photo. `app/steps.tsx` holds the section and `app/steps-motion.tsx` drives the scene with GSAP's ScrollTrigger; that file is a separate chunk, fetched only where the scene runs. Phones, short windows, reduced-motion visitors and browsers without JavaScript get the photo and the list, which say the same thing.
+
+Apart from that, the headline and phone settle in on load, the Go now stamp presses down as its sheet scrolls into view, and everything else answers a tap. All of it is off under `prefers-reduced-motion`. [docs/DESIGN.md](docs/DESIGN.md) lists every animation and what it is for.
 
 ## Waitlist
 

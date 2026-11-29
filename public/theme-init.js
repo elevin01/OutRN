@@ -15,7 +15,10 @@
   document.addEventListener('outrn:toggle-theme', function () {
     choice = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     try { window.localStorage.setItem(key, choice); } catch (_) {}
-    apply();
+    // Cross-fade between the themes where the browser can, unless less motion is asked for.
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !still) document.startViewTransition(apply);
+    else apply();
   });
   media.addEventListener('change', function () { if (!choice) apply(); });
   window.addEventListener('storage', function (event) {

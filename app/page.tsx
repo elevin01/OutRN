@@ -2,8 +2,7 @@ import WaitlistForm from "./waitlist-form";
 import ThemeToggle from "./theme-toggle";
 import PhoneDemo from "./phone-demo";
 import RightNow from "./right-now";
-
-const streetImage = `${import.meta.env.BASE_URL}public/images/street-afternoon.webp`;
+import Steps from "./steps";
 
 function Wordmark() {
   return <><span className="brand-out">out</span><span className="brand-rn">RN</span></>;
@@ -42,22 +41,7 @@ export default function Home() {
 
     <RightNow/>
 
-    <section className="steps" aria-labelledby="steps-title">
-      <div className="wrap steps-layout">
-        <figure className="steps-photo">
-          <img src={streetImage} alt="People crossing a sunlit street toward a café and a gallery" width={1440} height={960} loading="lazy" decoding="async"/>
-        </figure>
-        <div className="steps-copy">
-          <h2 id="steps-title">Out the door in three taps.</h2>
-          <ol className="steps-list">
-            <li><h3>Open OutRN</h3><p>Your picks are already there, fitted to where you are and how long you have.</p></li>
-            <li><h3>Pick one</h3><p>Each pick shows the cost, the walk and how long you’d get there.</p></li>
-            <li><h3>Get directions</h3><p>OutRN hands you to your maps app, and you can put the phone away.</p></li>
-          </ol>
-          <p className="steps-aside">Have a budget, or need to be back by a certain time? Add it if you want to. You never have to.</p>
-        </div>
-      </div>
-    </section>
+    <Steps/>
 
     <section className="honest" aria-labelledby="honest-title">
       <div className="wrap honest-layout">

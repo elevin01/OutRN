@@ -156,7 +156,7 @@ export default function RightNow() {
     <section className="try" id="try" aria-labelledby="try-title">
       <div className="wrap">
         <h2 id="try-title" className="try-headline">
-          It’s <span className="try-time">{formatClock(nowMin)}</span> on {weekdays[weekday]} and I’ve got{" "}
+          It’s <span className="try-time" key={nowMin}>{formatClock(nowMin)}</span> on {weekdays[weekday]} and I’ve got{" "}
           <mark key={windowMin}>{span.words}</mark>.
         </h2>
 

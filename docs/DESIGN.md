@@ -21,7 +21,7 @@ The difference is feasibility. Plenty of products list what exists nearby. OutRN
 | Display type | Archivo, width 74–76, weight 800, sentence case | Narrow heavy grotesques are the letterforms of gig posters and venue marquees, which is the world the app sends people into |
 | Text type | DM Sans | It is the app's typeface, so the site and the app read as one product |
 | Numbers | Tabular figures in aligned columns | Walk, arrival and time on site are meant to be compared down the column |
-| Motion | One settle-in on load; everything else answers a tap | Motion shows what changed; nothing fades in on scroll |
+| Motion | One scroll scene, in the three-taps section; one settle-in on load; everything else answers a tap | Motion shows what changed or acts out the one sequence the page describes. Sections do not fade in on scroll. See Motion below |
 | Buttons | Ink on light bands, coral on dark bands, one primary action per view | The primary action is always the highest-contrast element on its band |
 
 ## Tokens
@@ -45,12 +45,27 @@ Ticket colors, each with its own text color: coral `#f36b3f`, violet `#5b3fd0` (
 
 Coral never carries white text and is never used for small text on white: both fail contrast. Ink on coral is about 5:1.
 
+## Motion
+
+Level 2 of 3: a marketing page with one signature moment. Added November 2026.
+
+- **Signature moment:** the three-taps section. On a wide window it pins for about a screen and a half of scrolling while a phone in front of the street photo acts out the list beside it: the pick, its details, the hand-off to maps. Then the phone drops out of the frame and the street is what is left. It is the page's one scroll scene, and it is the product's promise in miniature: three taps, then the phone goes away. Scrolling back reverses it.
+- **Engine:** GSAP with ScrollTrigger, for that scene only (`app/steps-motion.tsx`). It loads as its own chunk after the page is interactive, and only where the scene runs. Everything else is CSS.
+- **Where the scene runs:** windows at least 921px wide and 600px tall, with motion allowed and scripting on. The same media query lays the section out in CSS (`app/globals.css`) and mounts the script (`sceneQuery` in `app/steps.tsx`); a test keeps the two identical. Everywhere else the section is the photo and the list, complete without the scene.
+- **Scroll-linked, in CSS:** the Go now stamp on the "Before you go" sheet presses down as the sheet enters the window (`animation-timeline: view()`, inside `@supports`). Without scroll timelines it is simply there.
+- **State changes:** the clock in the demo heading ticks over when the minute or the chosen time changes; a newly chosen plan lays its timeline out left to right, in the order it would happen; buttons and tickets give under a press; the phone photo settles as it swaps; the two themes cross-fade (View Transitions API, where supported); the waitlist confirmation lands like a stamp.
+- **Tokens:** `--ease-out` for things arriving, `--ease-stamp` for stamps, `--dur-press` 150ms, `--dur-state` 250ms, `--dur-layout` 450ms.
+- **Background:** none. The hero is a flat band of brand color with the app on it, and the app is the better visual.
+- **Reduced motion:** the scene does not exist, GSAP is not downloaded, and every animation and transition is off.
+- **Not used, on purpose:** smooth scrolling (the page is read and used, not toured), WebGL or shader backgrounds, animated component kits, reveals on every section.
+
 ## Rules the page keeps
 
 - Every place, price and time on the page is an example and is labeled as one. No testimonials, counts or ratings appear until there are true ones to show.
 - Content is present when the page loads. The prerendered HTML includes the demo in a fixed Saturday-evening state.
 - The phone shows the app's own layout and keeps the app's colors in both themes.
-- Grouping comes from spacing and rules. The only boxed elements are the phone and the "Before you go" sheet, which depict app surfaces, and the tickets, which are three separate things to choose between.
+- Grouping comes from spacing and rules. The only boxed elements are the phones and the "Before you go" sheet, which depict app surfaces, and the tickets, which are three separate things to choose between.
+- The phone in the three-taps scene repeats the list beside it, so it is hidden from assistive technology and holds nothing that can take focus. Its map stands for the visitor's own maps app and is labeled that way.
 - No section labels above headings, no decorative numbering (the three steps are numbered because they are a sequence), no icons standing in for explanations.
 
 ## Not decided here

@@ -37,3 +37,23 @@ test("the hero text column cannot collapse on phones", async () => {
   assert.match(rule, /justify-self:stretch/);
   assert.doesNotMatch(css, /\.hero\{[^}]*justify-items:start/);
 });
+test("the three steps are complete without their scroll scene", async () => {
+  const html = await readFile("index.html", "utf8");
+  // The list is in the prerendered page; the phone that acts it out only repeats it.
+  for (const step of ["Open OutRN", "Pick one", "Get directions"]) assert.match(html, new RegExp(`<h3>${step}</h3>`));
+  assert.match(html, /class="steps-phone" aria-hidden="true"/);
+  const phone = html.slice(html.indexOf('class="steps-phone"'), html.indexOf("<figcaption>Example screens"));
+  assert.doesNotMatch(phone, /<(a|button|input)\b|tabindex/);
+  // The scene's script is fetched on demand, never with the page.
+  assert.doesNotMatch(html, /steps-motion/);
+});
+test("the scene is laid out and scripted under one media query", async () => {
+  const css = await readFile("app/globals.css", "utf8");
+  const source = await readFile("app/steps.tsx", "utf8");
+  const query = source.match(/sceneQuery = "([^"]+)"/)[1];
+  assert.ok(css.includes(`@media ${query}{`), "globals.css must use sceneQuery from app/steps.tsx");
+  assert.match(query, /prefers-reduced-motion:no-preference/);
+  // Outside that query the phone is not shown, and reduced motion turns everything else off.
+  assert.match(css, /\.steps-phone,\.steps-stage figcaption\{display:none\}/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{[^@]*animation:none!important;transition:none!important/);
+});
