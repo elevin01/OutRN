@@ -134,7 +134,7 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 /* Try it: a night-colored band with the picks as tickets.
    The band keeps its own dark roles in both themes, so everything inside it follows. */
 .try{--try-bg:#151915;--text:#f4f5f0;--text-2:#b5bdb1;--rule:#f4f5f029;--rule-strong:#f4f5f0;--tone:#242b24;--tone-2:#384839;--button:#f36b3f;--on-button:#20251f;--button-hover:#ff835b;--accent-text:#ff9a78;
-  padding-block:var(--section);background:var(--try-bg);color:var(--text)}
+  padding-block:var(--section);background:var(--try-bg);color:var(--text);color-scheme:dark}
 .try :focus-visible{outline-color:var(--text)}
 /* The heading is the visitor's own situation, and it rewrites itself as they change it. */
 .try-headline{font-size:clamp(2.75rem,7.4vw,6.5rem);line-height:.94;font-variant-numeric:tabular-nums}
@@ -143,18 +143,19 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .roll>[aria-hidden]>span{display:inline-block;animation:roll var(--dur-layout) var(--ease-out) both}
 .try-day{display:inline-block;animation:tick var(--dur-layout) .12s var(--ease-out) both}
 .try-headline mark{display:inline-block;padding:.02em .14em .06em;margin:0 -.04em;border-radius:.09em;background:var(--coral);color:var(--ink);white-space:nowrap;transform:rotate(-1.6deg);animation:stamp .4s var(--ease-stamp) both}
-.try-top{display:grid;grid-template-columns:auto minmax(0,30rem);justify-content:space-between;gap:28px clamp(40px,6vw,96px);align-items:start;margin-top:clamp(32px,4vw,48px)}
-.try-panel{display:grid;justify-items:start;gap:18px}
+.try-top{display:grid;grid-template-columns:auto minmax(0,27rem);justify-content:space-between;gap:28px clamp(40px,6vw,96px);align-items:center;margin-top:clamp(36px,4.5vw,56px)}
+.try-controls{display:flex;flex-wrap:wrap;gap:12px 20px}
 .try-top .lead{font-size:clamp(1.0625rem,1.4vw,1.1875rem)}
-.try-times{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-size:.9375rem;color:var(--text-2)}
-.try-times .text-button{min-height:32px}
+/* The time is a native menu: one control where there were four links, and it opens the phone's own picker. */
+.when select{min-height:54px;padding:0 46px 0 20px;border:2px solid var(--rule-strong);border-radius:var(--r-control);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23f4f5f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center/12px 8px;appearance:none;font:inherit;font-size:1.125rem;font-weight:600;color:var(--text);cursor:pointer}
+.when select:hover{background-color:var(--tone-2)}
 .segmented{display:inline-flex;gap:8px}
 .segmented button{min-height:54px;padding:0 22px;border:2px solid var(--rule-strong);border-radius:var(--r-control);background:none;font-size:1.125rem;font-weight:600;white-space:nowrap;transition:transform var(--dur-press) var(--ease-out)}
 .segmented button:hover{background:var(--tone-2)}
 .segmented button[aria-pressed="true"]{border-color:var(--coral);background:var(--coral);color:var(--ink)}
 
-.board{margin-top:clamp(48px,6vw,80px);font-variant-numeric:tabular-nums}
-.board-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.board{margin-top:clamp(72px,9vw,128px);font-variant-numeric:tabular-nums}
+.board-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
 .board-bar h3{font-family:var(--display);font-stretch:76%;font-weight:800;font-size:clamp(1.75rem,3vw,2.5rem);line-height:1;letter-spacing:-.015em}
 .board-bar p{font-size:.9375rem;color:var(--text-2)}
 .board-bar .button{margin-left:auto}
@@ -170,7 +171,7 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .ticket-outdoors{--ticket:#8fd9a8;--on-ticket:#142b1d}
 .ticket-browse{--ticket:#cfe7ee;--on-ticket:#12383a}
 .ticket-active{--ticket:#ff8fb8;--on-ticket:#2b0f1b}
-.tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,28px);margin-top:28px;padding-block:10px}
+.tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin-top:32px;padding-block:10px}
 .tickets li{display:grid;animation:deal .5s cubic-bezier(.2,.9,.3,1.1) both}
 .tickets li:nth-child(2){animation-delay:.07s}
 .tickets li:nth-child(3){animation-delay:.14s}
@@ -182,7 +183,7 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .tickets li .ticket[aria-pressed="true"]{transform:rotate(0) translateY(-8px);box-shadow:0 0 0 4px var(--try-bg),0 0 0 7px var(--text)}
 .tickets li .ticket:active{transform:rotate(0) translateY(-3px) scale(.985)}
 .ticket:focus-visible{outline-offset:6px;border-radius:20px}
-.ticket-body{display:flex;flex-direction:column;gap:10px;padding:22px 24px 26px}
+.ticket-body{display:flex;flex-direction:column;gap:12px;padding:24px 26px 28px}
 .ticket-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.9375rem;font-weight:600}
 .ticket-title{margin-top:10px;font-family:var(--display);font-stretch:76%;font-weight:800;font-size:clamp(2rem,3.3vw,2.875rem);line-height:.95;letter-spacing:-.018em;text-wrap:balance}
 .ticket-why{font-size:1.0625rem;line-height:1.35}
@@ -191,7 +192,7 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .ticket-stops{display:grid;gap:8px;margin-top:4px}
 .ticket-stops>span{display:grid;grid-template-columns:5.25rem minmax(0,1fr);align-items:baseline;font-size:1.0625rem;line-height:1.3}
 .ticket-stops b{font-weight:700}
-.ticket-stub{position:relative;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;white-space:nowrap;padding:18px 24px 20px;border-top:2px dashed color-mix(in srgb,var(--on-ticket) 50%,transparent);font-size:1.0625rem;font-weight:600;line-height:1.25}
+.ticket-stub{position:relative;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;white-space:nowrap;padding:18px 26px 22px;border-top:2px dashed color-mix(in srgb,var(--on-ticket) 50%,transparent);font-size:1.0625rem;font-weight:600;line-height:1.25}
 .ticket-stub::before,.ticket-stub::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--try-bg)}
 .ticket-stub::before{left:-11px}
 .ticket-stub::after{right:-11px}
@@ -201,15 +202,19 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .board-empty{display:grid;justify-items:start;gap:20px;margin-top:28px;padding:32px 0;border-block:2px solid var(--rule-strong);font-size:clamp(1.25rem,2.2vw,1.625rem);line-height:1.3}
 .board-note{margin-top:8px;font-size:1.125rem}
 .board-empty span,.board-note span{display:block;max-width:40rem}
-.board-foot{display:grid;gap:12px;margin-top:24px;font-size:.9375rem;color:var(--text-2)}
-.board-foot summary{width:fit-content;font-weight:600;color:var(--text);cursor:pointer}
+.board-foot{display:grid;gap:12px;margin-top:clamp(48px,6vw,80px);padding-top:24px;border-top:1px solid var(--rule);font-size:.9375rem;color:var(--text-2)}
+.board-foot p{max-width:52rem;text-wrap:pretty}
+.board-foot summary,.worked-more summary{width:fit-content;font-weight:600;color:var(--text);cursor:pointer}
 .board-foot ul{display:grid;gap:6px;margin-top:10px;max-width:40rem}
 .board-foot li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px}
 .board-foot li span:first-child{color:var(--text)}
 
 /* One pick, worked out on a timeline */
-.timeline-block{margin-top:clamp(40px,5vw,64px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--rule)}
-.timeline-summary{margin-top:8px;max-width:40rem;color:var(--text-2)}
+.timeline-block{margin-top:clamp(36px,4.5vw,60px)}
+.timeline-block h3{font-size:1.375rem}
+.timeline-summary{margin-top:8px;max-width:40rem;font-size:1.125rem;line-height:1.5;color:var(--text-2)}
+.worked-more{margin-top:4px;font-size:.9375rem}
+.worked-more summary{min-height:32px;align-content:center}
 .timeline{display:flex;gap:3px;margin-top:28px;padding-bottom:52px;font-variant-numeric:tabular-nums}
 /* A newly chosen plan is laid out left to right, in the order it would happen. */
 .seg{position:relative;flex-basis:0;min-width:0;transition:flex-grow .45s cubic-bezier(.3,.7,.2,1);animation:lay .4s var(--ease-out) both}
@@ -235,12 +240,12 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .seg-tick{position:absolute;top:70px;left:0;display:grid;font-size:.8125rem;line-height:1.3;color:var(--text-2);white-space:nowrap}
 .seg-tick b{font-size:.9375rem;font-weight:600;color:var(--text)}
 .seg-tick-end{left:auto;right:0;text-align:right}
-.checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin-top:20px;padding-top:24px;border-top:1px solid var(--rule)}
+.checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin-top:14px;padding-top:24px;border-top:1px solid var(--rule);font-size:1.0625rem}
 .checks dt{font-size:.9375rem;color:var(--text-2)}
 .checks dd{margin-top:4px;font-size:1.125rem;font-weight:600;line-height:1.3}
 .checks small,.sheet-facts small{display:block;margin-top:3px;font-size:.8125rem;font-weight:400;color:var(--text-2)}
 .check-note{margin-top:24px;max-width:40rem}
-.plan-stops{margin-top:20px;border-top:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.plan-stops{margin-top:14px;border-top:1px solid var(--rule);font-size:1.0625rem;font-variant-numeric:tabular-nums}
 .plan-stops li{display:grid;grid-template-columns:2.25rem 6rem minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:8px 20px;align-items:start;padding:18px 0;border-bottom:1px solid var(--rule);line-height:1.35}
 .plan-stops strong{font-weight:600}
 .plan-stops li>div:nth-child(3) strong{font-size:1.125rem}
@@ -382,7 +387,22 @@ footer .brand-rn{min-width:32px;height:27px;font-size:14px}
 @media(max-width:1020px){
   .try-top{grid-template-columns:minmax(0,1fr)}
   .try-top .lead{max-width:38rem}
+  .tickets{margin-top:24px}
   .tickets{grid-template-columns:minmax(0,1fr);max-width:34rem}
+}
+/* Where the tickets stack, only the chosen one is laid out in full. The others fold to
+   their title and the one figure that matters, so three plans fit on a phone screen.
+   Without scripting nothing can be chosen, so every ticket stays open. */
+@media (max-width:1020px) and (scripting:enabled){
+  .ticket[aria-pressed="false"] .ticket-why,.ticket[aria-pressed="false"] .ticket-stops,.ticket[aria-pressed="false"] .ticket-price{display:none}
+  .ticket[aria-pressed="false"] .ticket-body{padding-bottom:4px}
+  .ticket[aria-pressed="false"] .ticket-title{margin-top:4px;font-size:1.75rem}
+  .ticket[aria-pressed="false"] .ticket-stub{display:block;padding-top:0;border-top:0}
+  .ticket[aria-pressed="false"] .ticket-stub::before,.ticket[aria-pressed="false"] .ticket-stub::after{display:none}
+  .ticket[aria-pressed="false"] .ticket-stub span{display:none}
+  .ticket[aria-pressed="false"] .ticket-stub span:last-child{display:flex;align-items:baseline;gap:.4em;font-size:.9375rem}
+  .ticket[aria-pressed="false"] .ticket-stub small{font-size:inherit}
+  .tickets li .ticket[aria-pressed="true"]{transform:none}
 }
 @media(max-width:920px){
   .hero{grid-template-columns:minmax(0,1fr)}
@@ -400,7 +420,8 @@ footer .brand-rn{min-width:32px;height:27px;font-size:14px}
   .nav{height:72px}
   .wordmark{font-size:26px}.brand-rn{min-width:32px;height:27px;font-size:14px}
   .hero-actions .button{flex:1 1 100%}
-  .try-panel{justify-items:stretch}
+  .try-controls{display:grid}
+  .when select{width:100%}
   .segmented{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
   .segmented button{padding:0 4px;font-size:1rem}
   .board-bar .button{margin-left:0}

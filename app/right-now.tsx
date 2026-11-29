@@ -88,6 +88,9 @@ function Worked({ plan, nowMin, windowMin }: { plan: Plan; nowMin: number; windo
         </div>}
       </div>
 
+      {/* The sentence and the timeline carry the plan. The line-by-line checks are one tap away. */}
+      <details className="worked-more">
+        <summary>{single ? "See what OutRN checked" : "See each stop and what OutRN checked"}</summary>
       {single ? <dl className="checks">
         <div><dt>Can you get there?</dt><dd>{single.travelMin} minutes {single.travelBy === "walk" ? "on foot" : "by subway"}</dd></div>
         <div><dt>{single.endsBy === "show" ? "Does it start after you arrive?" : "Is it open when you arrive?"}</dt><dd>{opening(single)}<small>{single.place.hoursSource}</small></dd></div>
@@ -107,6 +110,7 @@ function Worked({ plan, nowMin, windowMin }: { plan: Plan; nowMin: number; windo
           </li>
         ))}
       </ol>}
+      </details>
       {stops.filter(stop => stop.place.status === "check").map(stop => (
         <p className="check-note" key={stop.place.id}><strong>Check first:</strong> {stops.length > 1 ? `at ${stop.place.name.charAt(0).toLowerCase() + stop.place.name.slice(1)}, ` : ""}{stop.place.checkNote}</p>
       ))}
@@ -129,7 +133,7 @@ function Ticket({ plan, selected, onSelect }: { plan: Plan; selected: boolean; o
         {single ? <span className="ticket-why">{plan.why}.</span> : <span className="ticket-stops">
           {stops.map(stop => <span key={stop.place.id}><b>{formatClock(stop.start)}</b><span>{stop.place.name}</span></span>)}
         </span>}
-        <span className="ticket-price">{single ? first.place.price : `${plan.why}.`}</span>
+        {single && <span className="ticket-price">{first.place.price}</span>}
       </span>
       <span className="ticket-stub">
         <span><small>{first.travelBy === "walk" ? "Walk" : "Subway"}</small>{first.travelMin} min</span>
@@ -194,28 +198,28 @@ export default function RightNow() {
         </h2>
 
         <div className="try-top">
-          <div className="try-panel">
+          <div className="try-controls">
+            <label className="when">
+              <span className="visually-hidden">The time to plan from</span>
+              <select value={when} onChange={event => { setWhen(event.target.value); restart(); }}>
+                <option value="now">Right now</option>
+                {otherTimes.map(time => <option key={time.id} value={time.id}>{time.label}</option>)}
+              </select>
+            </label>
             <div className="segmented" role="group" aria-label="How long you are free">
               {windows.map(option => (
                 <button key={option.minutes} type="button" aria-pressed={windowMin === option.minutes} onClick={() => { setWindowMin(option.minutes); restart(); }}>{option.label}</button>
               ))}
             </div>
-            <div className="try-times" role="group" aria-label="The time to try">
-              <span>Or see another time:</span>
-              <button type="button" className="text-button" aria-pressed={when === "now"} onClick={() => { setWhen("now"); restart(); }}>Right now</button>
-              {otherTimes.map(time => (
-                <button key={time.id} type="button" className="text-button" aria-pressed={when === time.id} onClick={() => { setWhen(time.id); restart(); }}>{time.label}</button>
-              ))}
-            </div>
           </div>
-          <p className="lead">OutRN starts with the time you have. An hour gets you one good stop nearby. Give it longer and it goes farther and strings stops together, so the time is used instead of left over.</p>
+          <p className="lead">An hour gets you one good stop nearby. Give it longer and OutRN goes farther and strings stops together, so the time is used instead of left over.</p>
         </div>
 
         <div className="board">
           {picks.length > 0 && <div className="board-bar">
             <h3>{heading}</h3>
             <span className="stamp">Examples</span>
-            <p><Roll text={String(fitCount)} /> of {examplePlaces.length} places are in reach from {formatClock(nowMin)}.</p>
+            <p>Pick one to see it worked out.</p>
             {planCount > 3 && <button type="button" className="button button-small button-outline" onClick={() => { setPage(result.page + 1); setChosen(null); }}>{moreLabel}</button>}
           </div>}
           <ol className="tickets" aria-label={heading} key={arrived ? "yours" : "example"}>
@@ -232,16 +236,16 @@ export default function RightNow() {
             <span>Only {planCount === 1 ? "one plan makes" : "two plans make"} good use of {span.words} from here, so that’s what you see. OutRN doesn’t pad the list.</span>
           </p>}
 
+          {selected && <Worked plan={selected} nowMin={nowMin} windowMin={windowMin} />}
+
           <div className="board-foot">
+            <p><Roll text={String(fitCount)} /> of {examplePlaces.length} example places are in reach from {formatClock(nowMin)}. {date ? "They are invented, not live listings, and the times are worked out from your clock." : `They are invented, not live listings, shown for ${moment!.label}.`}</p>
             {misses.length > 0 && <details>
               <summary>{misses.length} places are out{missSummary ? `: ${missSummary}` : ""}</summary>
               <ul>{misses.map(miss => <li key={miss.place.id}><span>{miss.place.name}</span><span>{miss.detail}</span></li>)}</ul>
             </details>}
-            <p>{date ? "These are invented example places, not live listings. The times are worked out from your clock." : `These are invented example places, not live listings, shown for ${moment!.label}.`}</p>
           </div>
         </div>
-
-        {selected && <Worked plan={selected} nowMin={nowMin} windowMin={windowMin} />}
       </div>
     </section>
   );
