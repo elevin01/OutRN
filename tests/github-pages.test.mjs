@@ -74,3 +74,13 @@ test("the page leads with what OutRN does, not with its limits", async () => {
   for (const word of [/guess/i, /\binvented\b/i, /not reported/i, /\bestimate\b/i, /a little short/i, /doesn’t pad/i]) assert.doesNotMatch(text, word);
   assert.match(html, /<h2 id="honest-title">Go now means go now\.<\/h2>/);
 });
+test("the header and footer carry the bird lockup, and the old badge is gone", async () => {
+  const html = await readFile("index.html", "utf8");
+  assert.equal(html.match(/class="brand-lockup"/g).length, 2);
+  assert.doesNotMatch(html, /brand-rn|brand-out/);
+  // The drawing is hidden from assistive technology; the links that hold it carry the name.
+  assert.match(html, /<a class="wordmark" href="#" aria-label="OutRN home"><svg class="brand-lockup"[^>]*aria-hidden="true"/);
+  assert.match(html, /aria-label="OutRN, back to top"/);
+  const favicon = await readFile("public/favicon.svg", "utf8");
+  assert.match(favicon, /#15575a/);
+});

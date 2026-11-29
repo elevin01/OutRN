@@ -4,10 +4,7 @@ import PhoneDemo from "./phone-demo";
 import RightNow from "./right-now";
 import Steps from "./steps";
 import MotionGate from "./motion-gate";
-
-function Wordmark() {
-  return <><span className="brand-out">out</span><span className="brand-rn">RN</span></>;
-}
+import BrandWordmark from "./brand-wordmark";
 
 export default function Home() {
   return <main>
@@ -15,7 +12,7 @@ export default function Home() {
 
     <div className="field field-hero">
       <header className="nav wrap">
-        <a className="wordmark" href="#" aria-label="OutRN home"><Wordmark/></a>
+        <a className="wordmark" href="#" aria-label="OutRN home"><BrandWordmark/></a>
         <div className="nav-actions">
           <ThemeToggle/>
           <a className="button button-small" href="#waitlist">Join the waitlist</a>
@@ -76,7 +73,7 @@ export default function Home() {
     </section>
 
     <footer className="wrap">
-      <a className="wordmark" href="#" aria-label="OutRN, back to top"><Wordmark/></a>
+      <a className="wordmark" href="#" aria-label="OutRN, back to top"><BrandWordmark/></a>
       <p>Got free time? Try going out Right Now.</p>
       <p>© {new Date().getFullYear()} OutRN</p>
     </footer>

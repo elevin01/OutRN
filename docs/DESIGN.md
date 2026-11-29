@@ -86,6 +86,17 @@ Level 2 of 3: a marketing page with one signature moment. Added November 2026. E
 - The phone in the three-taps scene repeats the list beside it, so it is hidden from assistive technology and holds nothing that can take focus. Its map stands for the visitor's own maps app and is labeled that way.
 - No section labels above headings, no decorative numbering (the three steps are numbered because they are a sequence), no icons standing in for explanations.
 
+## Identity
+
+Added November 2026, from PR #3.
+
+- **The lockup** is the Scout: the bird and the lowercase lettering as one drawing (`app/brand-wordmark.tsx`). It replaces the earlier "out" with a coral RN badge, in the header, the footer and the sharing image.
+- **Color:** the lockup takes the color of the text around it. That is ink on the coral band, white on the forest band in the dark theme, and the text color in the footer. It is never set in an accent color of its own, so it holds contrast on every band.
+- **Size:** 40px tall in the header (34px on narrow screens) and 34px in the footer.
+- **Favicon:** the bird alone, petrol teal on pale sky, as approved.
+- **Name in text:** running copy still writes OutRN. Only the drawn lockup is lowercase.
+- **The phone:** the app's own top bar inside the phone mockups still reads OutRN, because it depicts the app.
+
 ## Not decided here
 
-The wordmark is unchanged from `main`. If the bird identity in PR #3 is adopted, it replaces the `Wordmark` component in `app/page.tsx` and the favicon; the page's tokens do not depend on it.
+PR #3 was drawn for an earlier page and also moved the accent colors to petrol teal (light) and pale sky (dark). This page is built on coral bands, so those colors were not carried over: only the lockup and the favicon were. Whether the page should move toward the Scout palette is open.

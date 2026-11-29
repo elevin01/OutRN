@@ -61,7 +61,9 @@ Submission disables the submit button, prevents rapid duplicate clicks, keeps en
 
 The phone uses portrait crops of the four film photos (`public/images/phone-jazz.webp`, `phone-dinner.webp`, `phone-waterfront.webp`, `phone-gallery.webp`), and the steps section uses `street-afternoon.webp`, a smaller copy of `city-afternoon.webp`. All are original AI-generated illustrations, not verified venue photographs, and the page says so beside them. The uncropped originals and older photo assets remain available but are not rendered. Every pick on the page is an example, not a live listing. See [imagery prompts and earlier copy research](docs/hero-imagery-and-copy.md).
 
-`public/og.png` is the 1200×630 sharing image. The GitHub Pages build points at it with an absolute URL; the Netlify build rewrites that URL to the Netlify origin, or drops the tag when no site URL is known.
+The logo is the Scout lockup, the bird with lowercase lettering, drawn inline by `app/brand-wordmark.tsx` so it takes the color of the band it sits on. `public/favicon.svg` is the bird alone.
+
+`public/og.png` is the 1200×630 sharing image: the lockup, the headline and the phone on the coral band. The GitHub Pages build points at it with an absolute URL; the Netlify build rewrites that URL to the Netlify origin, or drops the tag when no site URL is known.
 
 Archivo (headings, narrow and heavy) and DM Sans (everything else, the app's typeface) are bundled in `public/fonts/` with their SIL Open Font Licenses, so typography does not depend on a visitor's installed fonts or a third-party font request. Both files are variable fonts trimmed to the ranges the page uses: Archivo at width 72–100 and weight 600–900, DM Sans at weight 400–700.
 
