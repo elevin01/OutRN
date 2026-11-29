@@ -9,13 +9,16 @@
     var theme = choice || (media.matches ? 'dark' : 'light');
     document.documentElement.dataset.theme = theme;
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'dark' ? '#20251f' : '#f7f5ef';
+    if (meta) meta.content = theme === 'dark' ? '#1f3b2c' : '#f36b3f';
     document.dispatchEvent(new Event('outrn:theme-change'));
   }
   document.addEventListener('outrn:toggle-theme', function () {
     choice = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     try { window.localStorage.setItem(key, choice); } catch (_) {}
-    apply();
+    // Cross-fade between the themes where the browser can, unless less motion is asked for.
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !still) document.startViewTransition(apply);
+    else apply();
   });
   media.addEventListener('change', function () { if (!choice) apply(); });
   window.addEventListener('storage', function (event) {

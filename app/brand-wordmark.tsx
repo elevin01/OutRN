@@ -1,4 +1,7 @@
-// Vector artwork from the approved 07C Scout, including its feather, eye and lowercase lettering.
+// The Scout lockup: the bird and the lowercase lettering, as one drawing.
+// Vector artwork from the approved 07C Scout, including its feather, eye and lettering.
+// It takes the color of the text around it, so it reads on every band and in both themes.
+// The link that holds it carries the name for screen readers.
 export default function BrandWordmark() {
   return (
     <svg className="brand-lockup" viewBox="0 0 150 44" fill="currentColor" fillRule="evenodd" aria-hidden="true" focusable="false">
