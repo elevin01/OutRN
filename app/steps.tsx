@@ -36,7 +36,7 @@ export default function Steps() {
                     <dl className="sheet-facts">
                       <div><dt>Hours</dt><dd>Open until 1:00 AM</dd></div>
                       <div><dt>Price</dt><dd>$15 at the door</dd></div>
-                      <div><dt>Getting there</dt><dd>About 8 min on foot</dd></div>
+                      <div><dt>Getting there</dt><dd>8 min on foot</dd></div>
                       <div><dt>You’d have</dt><dd>Up to 2 hr there</dd></div>
                     </dl>
                     <p className="scene-cta">Get directions<i className="scene-tap scene-tap-go" /></p>
@@ -64,7 +64,7 @@ export default function Steps() {
             </div>
           </div>
 
-          <figcaption>Example screens for an invented place.</figcaption>
+          <figcaption>Example screens.</figcaption>
         </figure>
 
         <div className="steps-copy">

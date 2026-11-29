@@ -175,8 +175,8 @@ function explain(pick: Fit, windowMin: number): string {
     return wait <= 10 ? `Starts at ${formatClock(pick.start)}, just after you get there` : `Starts at ${formatClock(pick.start)}, ${wait} min after you get there`;
   }
   if (wait > 0) return `Opens at ${formatClock(pick.start)}, ${wait} min after you get there`;
-  if (useful < 0.85 * place.typical) return `You’d have ${formatDuration(useful)}, a little short of the usual ${formatDuration(place.typical)}`;
-  if (pick.endsBy === "closing" && useful < 1.5 * place.typical) return `Closes at ${formatClock(pick.closes)}, which still leaves ${formatDuration(useful)}`;
+  if (useful < 0.85 * place.typical) return `You’d have ${formatDuration(useful)} there`;
+  if (pick.endsBy === "closing" && useful < 1.5 * place.typical) return `Open until ${formatClock(pick.closes)}, so you’d have ${formatDuration(useful)}`;
   if (pick.inSeason && place.bestNote) return place.bestNote;
   if (place.typical >= 0.5 * windowMin) return `Takes about ${formatDuration(place.typical)}, a good use of ${windowMin === 60 ? "an hour" : formatDuration(windowMin)}`;
   if (pick.travelBy === "walk" && pick.travelMin <= 6) return `${pick.travelMin} minutes away, with time to spare`;
@@ -385,8 +385,8 @@ const places: Omit<Place, "travelMin" | "travelBy">[] = [
     bestAt: [[at(17), at(20)]], bestNote: "Early evening is the calm hour here", minStay: 30, typical: 45, admission: "Walk in", price: "Free", ...go, hoursSource: "Hours from the gallery’s website" },
   { id: "museum", name: "The neighborhood history museum", kind: "Museum", group: "culture", ...walk(16, 125),
     hours: [[at(11), at(18)], null, null, [at(11), at(18)], [at(11), at(18)], [at(11), at(20)], [at(11), at(18)]],
-    lastEntryBefore: 60, minStay: 60, typical: 100, admission: "Tickets at the desk", price: "Price not listed",
-    status: "check", checkNote: "the ticket price isn’t published, so confirm it before you walk over.", hoursSource: "Hours from a map listing, last edited in April" },
+    lastEntryBefore: 60, minStay: 60, typical: 100, admission: "Timed tickets", price: "$12 entry",
+    status: "check", checkNote: "entry is by timed ticket, so see which slot is free before you walk over.", hoursSource: "Hours from the museum’s website" },
   // Things with a start time
   { id: "cinema", name: "A film at the two-screen cinema", kind: "Film", group: "show", ...walk(11, 45),
     shows: showsOn(everyDay, [at(14, 15), at(16, 45), at(19, 30), at(21, 45)]), runtime: 115, eventNoun: "showing",

@@ -6,7 +6,7 @@ Written November 2026 for the landing page redesign. It records what the page is
 
 One job: get a visitor to join the waitlist with their email and neighborhood. To do that it has to answer, in order, what OutRN is, why it is different from a map search, and what happens after signing up.
 
-The difference is feasibility. Plenty of products list what exists nearby. OutRN works out whether you can arrive, get in and have enough time, and it says so when it is unsure. The page demonstrates that instead of describing it: the demo under the hero does the arithmetic on the visitor's own clock.
+The difference is feasibility. Plenty of products list what exists nearby. OutRN works out whether you can arrive, get in and have enough time, and shows where each detail came from. The page demonstrates that instead of describing it: the demo under the hero does the arithmetic on the visitor's own clock.
 
 ## Decisions
 
@@ -46,6 +46,19 @@ Ticket colors, each with its own text color: coral `#f36b3f`, violet `#5b3fd0` (
 
 Coral never carries white text and is never used for small text on white: both fail contrast. Ink on coral is about 5:1.
 
+## Copy
+
+Added November 2026, after the fourth section's headline told visitors the app was "guessing".
+
+- **Lead with what OutRN does for the visitor.** Every headline is a benefit or the visitor's own situation. A limitation is never a headline, and never the subject of a section.
+- **Say what was checked, not what might be wrong.** "Go now" is the promise. Sources appear as proof ("From the venue's website"), not as confidence ratings. Words the page does not use about itself: guess, estimate, unconfirmed, not reported, invented.
+- **Examples show the product at its best.** An example sheet or ticket has every row filled. Gaps and edge cases belong in the app, not in the pitch.
+- **Label examples plainly and once per section.** "Example" is enough. This stays: the places and photos are not live listings, and the page never implies they are.
+- **Do not contradict the promise.** The hero says at least three things worth doing. No other copy says the visitor might get fewer.
+- **Stay true.** Reframing is not inventing. No claim goes on the page that the app does not do, and no testimonial, count or rating until there are true ones.
+
+A test (`tests/github-pages.test.mjs`) fails the build if the banned wording returns.
+
 ## Motion
 
 Level 2 of 3: a marketing page with one signature moment. Added November 2026. Every section has motion of its own kind, tied to what that section says; none of it is a fade-in.
@@ -54,7 +67,7 @@ Level 2 of 3: a marketing page with one signature moment. Added November 2026. E
   - *Wide windows* (921px by 600px or more): the section pins for about a screen and a half and scrolling scrubs through the taps. Scrolling back reverses it.
   - *Phones and narrow windows* (at least 560px tall): nothing is pinned. The photo and phone stick to the top of the window, the steps scroll up underneath with room between them, and each step plays its beat as it arrives and rewinds on the way back.
 - **Demo band, your clock:** the band shows its Saturday example until the visitor reaches it. Then the time in the heading rolls over to their own clock, one character at a time, and their picks are dealt. After that only the characters that change roll: the last digit each minute, the count of places in reach. A newly chosen plan lays its timeline out left to right, in the order it would happen.
-- **What it knows, sources then verdict:** as the "Before you go" sheet scrolls in, each detail gets its source attached in turn, and the Go now stamp lands last. Sources the venue published are marked solid, estimates and gaps dashed, the same solid and dashed as the Go now and Check first stamps.
+- **Go now, sources then verdict:** as the "Before you go" sheet scrolls in, each detail gets its source attached in turn, and the Go now stamp lands last: the checks, then the result.
 - **Waitlist, the closing headline:** it rises line by line as it arrives, the way the opening headline does on load, so the page opens and closes on the same band of color and the same move. The confirmation after signing up lands like a stamp.
 - **Everywhere:** buttons and tickets give under a press, the phone photo settles as it swaps, form errors ease in, and the two themes cross-fade (View Transitions API, where supported).
 - **Engine:** GSAP (ScrollTrigger, SplitText) for the scroll-linked parts, in `app/page-motion.tsx`. It is one chunk, fetched after the page is interactive and only when motion is allowed. The clock, the dealt tickets and every state change are React and CSS.

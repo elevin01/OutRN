@@ -26,9 +26,9 @@ OutRN is always free to use. Opening the app will surface at least three worthwh
 
 ## The page
 
-Five sections: the hero with a phone showing example picks the way the app lays them out, a live demo, the three steps, how OutRN labels what it knows, and the waitlist.
+Five sections: the hero with a phone showing example picks the way the app lays them out, a live demo, the three steps, what OutRN checks before it stamps a pick Go now, and the waitlist.
 
-The live demo reads the visitor's clock, takes how long they are free (one, two, three or five hours), and plans that time from 31 invented example places. Each place has a position, so the demo knows how long it takes to get from one to the next. The places range from a five-minute coffee to a beach half an hour away by subway, and some have fixed start times (a film, a comedy show, a yoga class).
+The live demo reads the visitor's clock, takes how long they are free (one, two, three or five hours), and plans that time from 31 example places. Each place has a position, so the demo knows how long it takes to get from one to the next. The places range from a five-minute coffee to a beach half an hour away by subway, and some have fixed start times (a film, a comedy show, a yoga class).
 
 - **The plan grows with the time.** An hour is one stop within a 12-minute walk. Longer stretches reach farther (up to 40 minutes for five hours) and chain two or three stops that are a short walk apart, so the time is used. A plan that would leave more than a fifth of the time unused is dropped, unless its last stop closes first.
 - **The hour matters too.** Opening hours and start times decide what is possible, and each place has hours when it is at its best (breakfast at the diner, the waterfront before dusk).

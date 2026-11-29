@@ -105,7 +105,7 @@ export default function PageMotion() {
     });
 
     media.add(motionQuery, () => {
-      // What it knows: each detail gets its source attached in turn, and then the
+      // Go now: each detail gets its source attached in turn, and then the
       // verdict is stamped. Scrubbed, so it follows the sheet into view.
       gsap
         .timeline({ scrollTrigger: { trigger: ".honest .sheet", start: "top 80%", end: "top 38%", scrub: 0.4 } })

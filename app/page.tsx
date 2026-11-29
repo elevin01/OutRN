@@ -47,20 +47,20 @@ export default function Home() {
     <section className="honest" aria-labelledby="honest-title">
       <div className="wrap honest-layout">
         <div className="honest-copy">
-          <h2 id="honest-title">It tells you what it knows and what it’s guessing.</h2>
-          <p>Every detail in OutRN says where it came from. Hours a venue published are shown differently from an estimate, and a pick with something unconfirmed is marked Check first instead of Go now.</p>
-          <p>When only two things fit your evening, you see two. OutRN won’t stretch your budget or your walk to fill a third slot.</p>
+          <h2 id="honest-title">Go now means go now.</h2>
+          <p>Before a pick reaches you, OutRN has checked what decides whether going is worth it: that it’s open when you arrive, that you can get in, what it costs and how long you’d have there.</p>
+          <p>Every detail shows where it came from, and a pick is only stamped Go now when all of it lines up.</p>
         </div>
         <div className="sheet" role="group" aria-label="Example of the details OutRN shows before you go">
           <div className="sheet-head"><p className="sheet-title">Before you go</p><p className="stamp">Go now</p></div>
           <dl className="sheet-facts">
-            <div><dt>Hours</dt><dd>Open until 1:00 AM<small className="is-known">From the venue’s website</small></dd></div>
-            <div><dt>Getting in</dt><dd>Walk in<small className="is-known">From the venue’s website</small></dd></div>
-            <div><dt>Price</dt><dd>$15 at the door<small className="is-known">From the venue’s website</small></dd></div>
-            <div><dt>Getting there</dt><dd>About 8 min on foot<small className="is-guess">Estimate</small></dd></div>
-            <div><dt>Wait</dt><dd>Not reported<small className="is-guess">Nobody has reported one yet</small></dd></div>
+            <div><dt>Hours</dt><dd>Open until 1:00 AM<small>From the venue’s website</small></dd></div>
+            <div><dt>Getting in</dt><dd>Walk in<small>From the venue’s website</small></dd></div>
+            <div><dt>Price</dt><dd>$15 at the door<small>From the venue’s website</small></dd></div>
+            <div><dt>Getting there</dt><dd>8 min on foot<small>From where you are</small></dd></div>
+            <div><dt>Time there</dt><dd>Up to 2 hr<small>All of the time you have</small></dd></div>
           </dl>
-          <p className="sheet-foot">An example for an invented place.</p>
+          <p className="sheet-foot">An example place.</p>
         </div>
       </div>
     </section>

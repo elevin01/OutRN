@@ -340,12 +340,9 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .sheet-facts div{display:grid;grid-template-columns:7.25rem minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--rule)}
 .sheet-facts dt{color:var(--text-2)}
 .sheet-facts dd{font-weight:600;line-height:1.3}
-/* A source the venue published is marked solid, an estimate or a gap dashed: the same
-   solid and dashed as the Go now and Check first stamps. */
+/* Each source carries a small mark: this detail was checked. */
 .sheet-facts small{display:flex;align-items:center;gap:.5em}
-.sheet-facts small::before{content:"";flex:none;width:.6em;height:.6em;border-radius:50%}
-.sheet-facts .is-known::before{background:var(--text)}
-.sheet-facts .is-guess::before{border:1.5px dashed currentColor}
+.sheet-facts small::before{content:"";flex:none;width:.6em;height:.6em;border-radius:50%;background:var(--text)}
 .sheet-foot{padding-top:14px;border-top:1px solid var(--rule);font-size:.8125rem;color:var(--text-2)}
 
 /* Waitlist */

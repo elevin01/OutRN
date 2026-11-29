@@ -233,15 +233,15 @@ export default function RightNow() {
             {fitCount === 0 && <button type="button" className="button" onClick={() => { setWhen("fri-night"); restart(); }}>Try Friday at 9 PM</button>}
           </div>}
           {planCount > 0 && planCount < 3 && <p className="board-note">
-            <span>Only {planCount === 1 ? "one plan makes" : "two plans make"} good use of {span.words} from here, so that’s what you see. OutRN doesn’t pad the list.</span>
+            <span>{planCount === 1 ? "One plan makes" : "Two plans make"} good use of {span.words} from here. Try another length of time to see more.</span>
           </p>}
 
           {selected && <Worked plan={selected} nowMin={nowMin} windowMin={windowMin} />}
 
           <div className="board-foot">
-            <p><Roll text={String(fitCount)} /> of {examplePlaces.length} example places are in reach from {formatClock(nowMin)}. {date ? "They are invented, not live listings, and the times are worked out from your clock." : `They are invented, not live listings, shown for ${moment!.label}.`}</p>
+            <p><Roll text={String(fitCount)} /> of {examplePlaces.length} example places are in reach from {formatClock(nowMin)}. {date ? "The places are examples, and the times are worked out from your clock." : `The places are examples, shown for ${moment!.label}.`}</p>
             {misses.length > 0 && <details>
-              <summary>{misses.length} places are out{missSummary ? `: ${missSummary}` : ""}</summary>
+              <summary>OutRN ruled out {misses.length}{missSummary ? `: ${missSummary}` : ""}</summary>
               <ul>{misses.map(miss => <li key={miss.place.id}><span>{miss.place.name}</span><span>{miss.detail}</span></li>)}</ul>
             </details>}
           </div>

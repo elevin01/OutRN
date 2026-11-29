@@ -63,7 +63,14 @@ test("the scripted motion is fetched on demand and the page reads without it", a
   const html = await readFile("index.html", "utf8");
   assert.doesNotMatch(html, /page-motion/);
   // The sheet's sources and the closing headline are plain markup until the script arrives.
-  assert.match(html, /<small class="is-known">From the venue’s website<\/small>/);
-  assert.match(html, /<small class="is-guess">Estimate<\/small>/);
+  assert.match(html, /<small>From the venue’s website<\/small>/);
+  assert.match(html, /<small>From where you are<\/small>/);
   assert.match(html, /<h2 id="waitlist-title">Be first to try it where you live\.<\/h2>/);
+});
+test("the page leads with what OutRN does, not with its limits", async () => {
+  const html = await readFile("index.html", "utf8");
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
+  // Wording the page must not fall back into: see the Copy section of docs/DESIGN.md.
+  for (const word of [/guess/i, /\binvented\b/i, /not reported/i, /\bestimate\b/i, /a little short/i, /doesn’t pad/i]) assert.doesNotMatch(text, word);
+  assert.match(html, /<h2 id="honest-title">Go now means go now\.<\/h2>/);
 });
