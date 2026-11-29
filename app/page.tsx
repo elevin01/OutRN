@@ -3,6 +3,7 @@ import ThemeToggle from "./theme-toggle";
 import PhoneDemo from "./phone-demo";
 import RightNow from "./right-now";
 import Steps from "./steps";
+import MotionGate from "./motion-gate";
 
 function Wordmark() {
   return <><span className="brand-out">out</span><span className="brand-rn">RN</span></>;
@@ -53,11 +54,11 @@ export default function Home() {
         <div className="sheet" role="group" aria-label="Example of the details OutRN shows before you go">
           <div className="sheet-head"><p className="sheet-title">Before you go</p><p className="stamp">Go now</p></div>
           <dl className="sheet-facts">
-            <div><dt>Hours</dt><dd>Open until 1:00 AM<small>From the venue’s website</small></dd></div>
-            <div><dt>Getting in</dt><dd>Walk in<small>From the venue’s website</small></dd></div>
-            <div><dt>Price</dt><dd>$15 at the door<small>From the venue’s website</small></dd></div>
-            <div><dt>Getting there</dt><dd>About 8 min on foot<small>Estimate</small></dd></div>
-            <div><dt>Wait</dt><dd>Not reported<small>Nobody has reported one yet</small></dd></div>
+            <div><dt>Hours</dt><dd>Open until 1:00 AM<small className="is-known">From the venue’s website</small></dd></div>
+            <div><dt>Getting in</dt><dd>Walk in<small className="is-known">From the venue’s website</small></dd></div>
+            <div><dt>Price</dt><dd>$15 at the door<small className="is-known">From the venue’s website</small></dd></div>
+            <div><dt>Getting there</dt><dd>About 8 min on foot<small className="is-guess">Estimate</small></dd></div>
+            <div><dt>Wait</dt><dd>Not reported<small className="is-guess">Nobody has reported one yet</small></dd></div>
           </dl>
           <p className="sheet-foot">An example for an invented place.</p>
         </div>
@@ -79,5 +80,7 @@ export default function Home() {
       <p>Got free time? Try going out Right Now.</p>
       <p>© {new Date().getFullYear()} OutRN</p>
     </footer>
+
+    <MotionGate/>
   </main>;
 }

@@ -1,40 +1,21 @@
 "use client";
 
-import { lazy, Suspense, useRef, useSyncExternalStore } from "react";
 import { PhoneTabs } from "./phone-demo";
 
 const image = (name: string) => `${import.meta.env.BASE_URL}public/images/${name}.webp`;
 
-// Where the scroll scene runs: a wide and tall enough window, with motion allowed.
-// The same query switches the layout in globals.css, so the page is already laid
-// out for the scene before the script that drives it has loaded.
-export const sceneQuery = "(min-width:921px) and (min-height:600px) and (prefers-reduced-motion:no-preference) and (scripting:enabled)";
-
-// GSAP is only downloaded where the scene runs, and never with the first paint.
-const StepsMotion = lazy(() => import("./steps-motion"));
-
-const subscribe = (onChange: () => void) => {
-  const media = window.matchMedia(sceneQuery);
-  media.addEventListener("change", onChange);
-  return () => media.removeEventListener("change", onChange);
-};
-const matches = () => window.matchMedia(sceneQuery).matches;
-const never = () => false;
-
 export default function Steps() {
-  const root = useRef<HTMLElement>(null);
-  const scene = useSyncExternalStore(subscribe, matches, never);
-
   return (
-    <section className="steps" aria-labelledby="steps-title" ref={root}>
+    <section className="steps" aria-labelledby="steps-title">
       <div className="wrap steps-layout">
         <figure className="steps-stage">
           <div className="steps-photo">
             <img src={image("street-afternoon")} alt="People crossing a sunlit street toward a café and a gallery" width={1440} height={960} loading="lazy" decoding="async" />
           </div>
 
-          {/* The three taps, acted out as the visitor scrolls. It repeats what the list
-              says, so it is hidden from assistive technology and from narrow screens. */}
+          {/* The three taps, acted out as the visitor scrolls (app/page-motion.tsx). It repeats
+              what the list says, so it is hidden from assistive technology, and it is only
+              displayed where the scene runs (see the scene queries in globals.css). */}
           <div className="steps-phone" aria-hidden="true">
             <div className="steps-phone-fit">
               <div className="phone">
@@ -96,8 +77,6 @@ export default function Steps() {
           <p className="steps-aside">Have a budget, or need to be back by a certain time? Add it if you want to. You never have to.</p>
         </div>
       </div>
-
-      {scene && <Suspense fallback={null}><StepsMotion scope={root} /></Suspense>}
     </section>
   );
 }

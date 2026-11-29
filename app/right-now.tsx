@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { examplePlaces, formatClock, formatDuration, recommend, travelLabel, type Fit, type Miss, type Plan } from "./feasibility";
 
 const windows = [
@@ -24,6 +24,20 @@ const currentMinute = () => Math.floor(Date.now() / 60_000);
 const noClock = () => null;
 
 const opening = (stop: Fit) => stop.endsBy === "show" ? `Starts at ${formatClock(stop.start)}` : stop.wait > 0 ? `Opens at ${formatClock(stop.start)}` : `Open until ${formatClock(stop.closes)}`;
+
+// Text whose characters roll over one at a time when they change: the clock in the
+// heading, and counts. Only the characters that differ move. Screen readers get the
+// plain text; the rolling copy is hidden from them.
+function Roll({ text }: { text: string }) {
+  return (
+    <span className="roll">
+      <span className="visually-hidden">{text}</span>
+      <span aria-hidden="true">
+        {[...text].map((char, i) => <span key={`${i}${char}`} style={{ animationDelay: `${i * 45}ms` }}>{char === " " ? "\u00a0" : char}</span>)}
+      </span>
+    </span>
+  );
+}
 
 function Worked({ plan, nowMin, windowMin }: { plan: Plan; nowMin: number; windowMin: number }) {
   const { stops, spare } = plan;
@@ -127,7 +141,26 @@ function Ticket({ plan, selected, onSelect }: { plan: Plan; selected: boolean; o
 }
 
 export default function RightNow() {
-  const minute = useSyncExternalStore<number | null>(subscribe, currentMinute, noClock);
+  // The band shows its Saturday example until the visitor reaches it, and then
+  // switches to their own clock while they watch: the time rolls over and their
+  // picks are dealt. With reduced motion there is nothing to watch, so it switches at once.
+  const band = useRef<HTMLElement>(null);
+  const [arrived, setArrived] = useState(false);
+  useEffect(() => {
+    const element = band.current;
+    if (!element || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setArrived(true);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { setArrived(true); observer.disconnect(); }
+    }, { rootMargin: "0px 0px -45% 0px" });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  const clock = useSyncExternalStore<number | null>(subscribe, currentMinute, noClock);
+  const minute = arrived ? clock : null;
   const [windowMin, setWindowMin] = useState(120);
   const [when, setWhen] = useState("now");
   const [page, setPage] = useState(0);
@@ -153,10 +186,10 @@ export default function RightNow() {
   const restart = () => { setPage(0); setChosen(null); };
 
   return (
-    <section className="try" id="try" aria-labelledby="try-title">
+    <section className="try" id="try" aria-labelledby="try-title" ref={band}>
       <div className="wrap">
         <h2 id="try-title" className="try-headline">
-          It’s <span className="try-time" key={nowMin}>{formatClock(nowMin)}</span> on {weekdays[weekday]} and I’ve got{" "}
+          It’s <span className="try-time"><Roll text={formatClock(nowMin)} /></span> on <span className="try-day" key={weekday}>{weekdays[weekday]}</span> and I’ve got{" "}
           <mark key={windowMin}>{span.words}</mark>.
         </h2>
 
@@ -182,10 +215,10 @@ export default function RightNow() {
           {picks.length > 0 && <div className="board-bar">
             <h3>{heading}</h3>
             <span className="stamp">Examples</span>
-            <p>{fitCount} of {examplePlaces.length} places are in reach from {formatClock(nowMin)}.</p>
+            <p><Roll text={String(fitCount)} /> of {examplePlaces.length} places are in reach from {formatClock(nowMin)}.</p>
             {planCount > 3 && <button type="button" className="button button-small button-outline" onClick={() => { setPage(result.page + 1); setChosen(null); }}>{moreLabel}</button>}
           </div>}
-          <ol className="tickets" aria-label={heading}>
+          <ol className="tickets" aria-label={heading} key={arrived ? "yours" : "example"}>
             {picks.map(pick => <li key={pick.id}><Ticket plan={pick} selected={pick === selected} onSelect={() => setChosen(pick.id)} /></li>)}
           </ol>
 

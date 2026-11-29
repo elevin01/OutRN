@@ -22,7 +22,8 @@ test("the prerendered page carries every section and the Saturday example", asyn
   const html = await readFile("index.html", "utf8");
   for (const id of ["main-content", "try", "waitlist"]) assert.match(html, new RegExp(`id="${id}"`));
   // No clock exists at build time, so the demo is prerendered on its fixed example.
-  assert.match(html, /8:00 PM<\/span> on <!-- -->Saturday/);
+  assert.match(html, /<span class="visually-hidden">8:00 PM<\/span>/);
+  assert.match(html, /<span class="try-day">Saturday<\/span>/);
   assert.match(html, /Three ways to spend it/);
   assert.match(html, /property="og:image" content="https:\/\/elevin01\.github\.io\/OutRN\/public\/og\.png"/);
   await access("public/og.png");
@@ -44,16 +45,25 @@ test("the three steps are complete without their scroll scene", async () => {
   assert.match(html, /class="steps-phone" aria-hidden="true"/);
   const phone = html.slice(html.indexOf('class="steps-phone"'), html.indexOf("<figcaption>Example screens"));
   assert.doesNotMatch(phone, /<(a|button|input)\b|tabindex/);
-  // The scene's script is fetched on demand, never with the page.
-  assert.doesNotMatch(html, /steps-motion/);
 });
-test("the scene is laid out and scripted under one media query", async () => {
+test("the scenes are laid out and scripted under the same media queries", async () => {
   const css = await readFile("app/globals.css", "utf8");
-  const source = await readFile("app/steps.tsx", "utf8");
-  const query = source.match(/sceneQuery = "([^"]+)"/)[1];
-  assert.ok(css.includes(`@media ${query}{`), "globals.css must use sceneQuery from app/steps.tsx");
-  assert.match(query, /prefers-reduced-motion:no-preference/);
-  // Outside that query the phone is not shown, and reduced motion turns everything else off.
+  const source = await readFile("app/motion-queries.ts", "utf8");
+  const queries = Object.fromEntries([...source.matchAll(/export const (\w+) = "([^"]+)"/g)].map(match => [match[1], match[2]]));
+  assert.deepEqual(Object.keys(queries).sort(), ["motionQuery", "sceneNarrowQuery", "sceneWideQuery"]);
+  for (const name of ["sceneWideQuery", "sceneNarrowQuery"]) {
+    assert.ok(css.includes(`@media ${queries[name]}{`), `globals.css must use ${name} from app/motion-queries.ts`);
+  }
+  // Every scripted motion is off for reduced motion, and so is every CSS one.
+  for (const query of Object.values(queries)) assert.match(query, /prefers-reduced-motion:no-preference/);
   assert.match(css, /\.steps-phone,\.steps-stage figcaption\{display:none\}/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{[^@]*animation:none!important;transition:none!important/);
+});
+test("the scripted motion is fetched on demand and the page reads without it", async () => {
+  const html = await readFile("index.html", "utf8");
+  assert.doesNotMatch(html, /page-motion/);
+  // The sheet's sources and the closing headline are plain markup until the script arrives.
+  assert.match(html, /<small class="is-known">From the venue’s website<\/small>/);
+  assert.match(html, /<small class="is-guess">Estimate<\/small>/);
+  assert.match(html, /<h2 id="waitlist-title">Be first to try it where you live\.<\/h2>/);
 });

@@ -51,6 +51,7 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .wrap{width:min(100% - 2 * var(--gutter),1240px);margin-inline:auto}
 .skip-link{position:absolute;top:-80px;left:20px;z-index:30;background:var(--button);color:var(--on-button);padding:12px 16px;border-radius:var(--r-control)}
 .skip-link:focus{top:12px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Headings share one voice: Archivo, narrow and heavy, set tight. */
 h1,h2{font-family:var(--display);font-stretch:76%;font-weight:800;letter-spacing:-.018em;text-wrap:balance}
@@ -137,8 +138,10 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .try :focus-visible{outline-color:var(--text)}
 /* The heading is the visitor's own situation, and it rewrites itself as they change it. */
 .try-headline{font-size:clamp(2.75rem,7.4vw,6.5rem);line-height:.94;font-variant-numeric:tabular-nums}
-/* The time ticks over when the minute changes or another time is chosen. */
-.try-time{display:inline-block;animation:tick var(--dur-layout) var(--ease-out) both}
+/* The clock rolls over one character at a time, and the day ticks over with it. */
+.try-time{white-space:nowrap}
+.roll>[aria-hidden]>span{display:inline-block;animation:roll var(--dur-layout) var(--ease-out) both}
+.try-day{display:inline-block;animation:tick var(--dur-layout) .12s var(--ease-out) both}
 .try-headline mark{display:inline-block;padding:.02em .14em .06em;margin:0 -.04em;border-radius:.09em;background:var(--coral);color:var(--ink);white-space:nowrap;transform:rotate(-1.6deg);animation:stamp .4s var(--ease-stamp) both}
 .try-top{display:grid;grid-template-columns:auto minmax(0,30rem);justify-content:space-between;gap:28px clamp(40px,6vw,96px);align-items:start;margin-top:clamp(32px,4vw,48px)}
 .try-panel{display:grid;justify-items:start;gap:18px}
@@ -259,10 +262,11 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .steps-list p{margin-top:4px;color:var(--text-2)}
 .steps-aside{margin-top:36px;padding-top:24px;border-top:1px solid var(--rule);font-size:.9375rem;color:var(--text-2)}
 
-/* The scroll scene: the section fills the window, a phone stands in front of the street
-   photo, and app/steps-motion.tsx pins the section and acts out the three taps.
-   The query is sceneQuery in app/steps.tsx; keep the two the same. Everywhere else the
+/* The scroll scene. Where it runs, a phone stands in front of the street photo and
+   app/page-motion.tsx acts out the three taps on it. The two queries are sceneWideQuery
+   and sceneNarrowQuery in app/motion-queries.ts; keep them the same. Anywhere else the
    section is the photo and the list, as above. */
+/* Wide: the section fills the window and is pinned while scrolling plays the taps. */
 @media (min-width:921px) and (min-height:600px) and (prefers-reduced-motion:no-preference) and (scripting:enabled){
   .steps{--phone-scale:.56;display:grid;align-items:center;min-height:100svh;padding-block:clamp(28px,5vh,72px);overflow:clip}
   .steps-stage{display:grid;align-items:center}
@@ -275,6 +279,23 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:600;letter-spacing:-.01em}
   .steps-aside{margin-top:clamp(20px,4vh,36px);padding-top:clamp(16px,2.5vh,24px)}
   @media (min-height:700px){.steps{--phone-scale:.68}}
   @media (min-height:820px){.steps{--phone-scale:.8}}
+}
+/* Narrow: nothing is pinned. The photo and phone stick to the top of the window on a
+   band of page color, and the steps scroll up underneath, spaced so each has its turn. */
+@media (max-width:920px) and (min-height:560px) and (prefers-reduced-motion:no-preference) and (scripting:enabled){
+  .steps{--phone-scale:.42}
+  .steps-layout{display:block}
+  .steps-stage{position:sticky;top:0;z-index:2;display:grid;align-items:center;margin-inline:calc(-1 * var(--gutter));padding:14px var(--gutter) 10px;background:var(--page);overflow:clip}
+  .steps-stage>*{grid-area:1/1}
+  .steps-stage figcaption{display:block;grid-area:2/1;margin-top:8px;font-size:.75rem;color:var(--text-2)}
+  .steps-photo{max-width:30rem}
+  .steps-phone{display:block;z-index:1;justify-self:start;margin-left:2%;width:calc(336px * var(--phone-scale));height:calc(700px * var(--phone-scale));will-change:transform}
+  .steps-phone-fit{width:336px;transform:scale(var(--phone-scale));transform-origin:0 0}
+  .steps-copy{padding-top:28px}
+  .steps-list{gap:34svh;margin-top:40px}
+  .steps-aside{margin-top:30svh}
+  @media (min-height:740px){.steps{--phone-scale:.5}}
+  @media (min-width:600px) and (min-height:900px){.steps{--phone-scale:.62}}
 }
 /* Inside the scene's phone. Like the hero phone it keeps the app's colors in both themes.
    The sheet, the map and the tap marks stay hidden until the scene shows them. */
@@ -310,14 +331,16 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .sheet-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 .sheet-title{font-size:1.375rem;font-weight:600;letter-spacing:-.02em}
 .sheet-head .stamp{color:var(--accent-text)}
-/* The verdict is stamped as the sheet scrolls into view. Without scroll timelines it is simply there. */
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
-  .honest .sheet-head .stamp{animation:press var(--ease-stamp) both;animation-timeline:view();animation-range:entry 100% cover 30%}
-}}
 .sheet-facts{margin-top:14px}
 .sheet-facts div{display:grid;grid-template-columns:7.25rem minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--rule)}
 .sheet-facts dt{color:var(--text-2)}
 .sheet-facts dd{font-weight:600;line-height:1.3}
+/* A source the venue published is marked solid, an estimate or a gap dashed: the same
+   solid and dashed as the Go now and Check first stamps. */
+.sheet-facts small{display:flex;align-items:center;gap:.5em}
+.sheet-facts small::before{content:"";flex:none;width:.6em;height:.6em;border-radius:50%}
+.sheet-facts .is-known::before{background:var(--text)}
+.sheet-facts .is-guess::before{border:1.5px dashed currentColor}
 .sheet-foot{padding-top:14px;border-top:1px solid var(--rule);font-size:.8125rem;color:var(--text-2)}
 
 /* Waitlist */
@@ -327,13 +350,13 @@ h3{font-size:1.25rem;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .waitlist-copy p{margin-top:28px;max-width:30rem;font-size:clamp(1.125rem,1.6vw,1.3125rem);line-height:1.5}
 .signup-panel form{display:grid}
 .signup-panel label{margin-bottom:8px;font-size:.9375rem;font-weight:600}
-.signup-panel input:not([type=hidden]){width:100%;min-height:56px;margin-bottom:20px;padding:0 16px;border:1.5px solid var(--field-rule);border-radius:var(--r-control);background:var(--surface);color:var(--text);font-size:1.0625rem}
+.signup-panel input:not([type=hidden]){width:100%;min-height:56px;margin-bottom:20px;padding:0 16px;border:1.5px solid var(--field-rule);border-radius:var(--r-control);background:var(--surface);color:var(--text);font-size:1.0625rem;transition:border-color var(--dur-press)}
 .signup-panel input::placeholder{color:var(--text-2);opacity:1}
 .signup-panel input:focus-visible{outline-offset:2px;border-radius:var(--r-control)}
 .signup-panel input[aria-invalid="true"]{border-color:var(--on-field);border-width:2.5px}
 .signup-panel .button{width:100%;margin-top:4px}
 .honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.form-error{display:block;margin:-10px 0 18px;font-size:.9375rem;font-weight:600}
+.form-error{display:block;margin:-10px 0 18px;font-size:.9375rem;font-weight:600;animation:swap var(--dur-state) ease-out both}
 [aria-live] .form-error{margin:14px 0 0}
 .privacy-note{margin-top:16px;font-size:.8125rem;line-height:1.5}
 .success h3{font-family:var(--display);font-stretch:76%;font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:1;letter-spacing:-.018em}
@@ -352,8 +375,8 @@ footer .brand-rn{min-width:32px;height:27px;font-size:14px}
 @keyframes swap{from{opacity:0;transform:translateY(6px)}}
 @keyframes deal{from{opacity:0;transform:translateY(-26px) rotate(-5deg)}}
 @keyframes stamp{from{opacity:0;transform:rotate(-7deg) scale(1.25)}}
-@keyframes press{from{opacity:0;transform:rotate(-9deg) scale(1.5)}}
 @keyframes tick{from{opacity:0;transform:translateY(.22em)}}
+@keyframes roll{from{opacity:0;transform:translateY(.55em)}}
 @keyframes lay{from{opacity:0;transform:translateX(-10px)}}
 
 @media(max-width:1020px){
