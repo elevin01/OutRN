@@ -15,6 +15,17 @@ const screens = [
 
 const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
+// The app's tab bar. The steps scene shows the same phone, so it is shared.
+export function PhoneTabs() {
+  return (
+    <div className="phone-tabs" aria-hidden="true">
+      <span className="is-current"><svg viewBox="0 0 24 24" {...stroke}><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" /></svg>Now</span>
+      <span><svg viewBox="0 0 24 24" {...stroke}><path d="M6 4h12v17l-6-4.5L6 21Z" /></svg>Saved</span>
+      <span><svg viewBox="0 0 24 24" {...stroke}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" /></svg>You</span>
+    </div>
+  );
+}
+
 export default function PhoneDemo() {
   const [index, setIndex] = useState(0);
   const [saved, setSaved] = useState<string[]>([]);
@@ -64,11 +75,7 @@ export default function PhoneDemo() {
             </button>
           </div>
           {mapsNote && <p className="phone-note" role="status">In the app, this opens directions in your maps app.</p>}
-          <div className="phone-tabs" aria-hidden="true">
-            <span className="is-current"><svg viewBox="0 0 24 24" {...stroke}><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" /></svg>Now</span>
-            <span><svg viewBox="0 0 24 24" {...stroke}><path d="M6 4h12v17l-6-4.5L6 21Z" /></svg>Saved</span>
-            <span><svg viewBox="0 0 24 24" {...stroke}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" /></svg>You</span>
-          </div>
+          <PhoneTabs />
         </div>
       </div>
       <figcaption>Example picks with illustrative photos. Tap Next to see another.</figcaption>

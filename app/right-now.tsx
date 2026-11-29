@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { examplePlaces, formatClock, formatDuration, recommend, travelLabel, type Fit, type Miss, type Plan } from "./feasibility";
 
 const windows = [
@@ -24,6 +24,20 @@ const currentMinute = () => Math.floor(Date.now() / 60_000);
 const noClock = () => null;
 
 const opening = (stop: Fit) => stop.endsBy === "show" ? `Starts at ${formatClock(stop.start)}` : stop.wait > 0 ? `Opens at ${formatClock(stop.start)}` : `Open until ${formatClock(stop.closes)}`;
+
+// Text whose characters roll over one at a time when they change: the clock in the
+// heading, and counts. Only the characters that differ move. Screen readers get the
+// plain text; the rolling copy is hidden from them.
+function Roll({ text }: { text: string }) {
+  return (
+    <span className="roll">
+      <span className="visually-hidden">{text}</span>
+      <span aria-hidden="true">
+        {[...text].map((char, i) => <span key={`${i}${char}`} style={{ animationDelay: `${i * 45}ms` }}>{char === " " ? "\u00a0" : char}</span>)}
+      </span>
+    </span>
+  );
+}
 
 function Worked({ plan, nowMin, windowMin }: { plan: Plan; nowMin: number; windowMin: number }) {
   const { stops, spare } = plan;
@@ -74,6 +88,9 @@ function Worked({ plan, nowMin, windowMin }: { plan: Plan; nowMin: number; windo
         </div>}
       </div>
 
+      {/* The sentence and the timeline carry the plan. The line-by-line checks are one tap away. */}
+      <details className="worked-more">
+        <summary>{single ? "See what OutRN checked" : "See each stop and what OutRN checked"}</summary>
       {single ? <dl className="checks">
         <div><dt>Can you get there?</dt><dd>{single.travelMin} minutes {single.travelBy === "walk" ? "on foot" : "by subway"}</dd></div>
         <div><dt>{single.endsBy === "show" ? "Does it start after you arrive?" : "Is it open when you arrive?"}</dt><dd>{opening(single)}<small>{single.place.hoursSource}</small></dd></div>
@@ -93,6 +110,7 @@ function Worked({ plan, nowMin, windowMin }: { plan: Plan; nowMin: number; windo
           </li>
         ))}
       </ol>}
+      </details>
       {stops.filter(stop => stop.place.status === "check").map(stop => (
         <p className="check-note" key={stop.place.id}><strong>Check first:</strong> {stops.length > 1 ? `at ${stop.place.name.charAt(0).toLowerCase() + stop.place.name.slice(1)}, ` : ""}{stop.place.checkNote}</p>
       ))}
@@ -115,7 +133,7 @@ function Ticket({ plan, selected, onSelect }: { plan: Plan; selected: boolean; o
         {single ? <span className="ticket-why">{plan.why}.</span> : <span className="ticket-stops">
           {stops.map(stop => <span key={stop.place.id}><b>{formatClock(stop.start)}</b><span>{stop.place.name}</span></span>)}
         </span>}
-        <span className="ticket-price">{single ? first.place.price : `${plan.why}.`}</span>
+        {single && <span className="ticket-price">{first.place.price}</span>}
       </span>
       <span className="ticket-stub">
         <span><small>{first.travelBy === "walk" ? "Walk" : "Subway"}</small>{first.travelMin} min</span>
@@ -127,7 +145,26 @@ function Ticket({ plan, selected, onSelect }: { plan: Plan; selected: boolean; o
 }
 
 export default function RightNow() {
-  const minute = useSyncExternalStore<number | null>(subscribe, currentMinute, noClock);
+  // The band shows its Saturday example until the visitor reaches it, and then
+  // switches to their own clock while they watch: the time rolls over and their
+  // picks are dealt. With reduced motion there is nothing to watch, so it switches at once.
+  const band = useRef<HTMLElement>(null);
+  const [arrived, setArrived] = useState(false);
+  useEffect(() => {
+    const element = band.current;
+    if (!element || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setArrived(true);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { setArrived(true); observer.disconnect(); }
+    }, { rootMargin: "0px 0px -45% 0px" });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  const clock = useSyncExternalStore<number | null>(subscribe, currentMinute, noClock);
+  const minute = arrived ? clock : null;
   const [windowMin, setWindowMin] = useState(120);
   const [when, setWhen] = useState("now");
   const [page, setPage] = useState(0);
@@ -153,39 +190,39 @@ export default function RightNow() {
   const restart = () => { setPage(0); setChosen(null); };
 
   return (
-    <section className="try" id="try" aria-labelledby="try-title">
+    <section className="try" id="try" aria-labelledby="try-title" ref={band}>
       <div className="wrap">
         <h2 id="try-title" className="try-headline">
-          It’s <span className="try-time">{formatClock(nowMin)}</span> on {weekdays[weekday]} and I’ve got{" "}
+          It’s <span className="try-time"><Roll text={formatClock(nowMin)} /></span> on <span className="try-day" key={weekday}>{weekdays[weekday]}</span> and I’ve got{" "}
           <mark key={windowMin}>{span.words}</mark>.
         </h2>
 
         <div className="try-top">
-          <div className="try-panel">
+          <div className="try-controls">
+            <label className="when">
+              <span className="visually-hidden">The time to plan from</span>
+              <select value={when} onChange={event => { setWhen(event.target.value); restart(); }}>
+                <option value="now">Right now</option>
+                {otherTimes.map(time => <option key={time.id} value={time.id}>{time.label}</option>)}
+              </select>
+            </label>
             <div className="segmented" role="group" aria-label="How long you are free">
               {windows.map(option => (
                 <button key={option.minutes} type="button" aria-pressed={windowMin === option.minutes} onClick={() => { setWindowMin(option.minutes); restart(); }}>{option.label}</button>
               ))}
             </div>
-            <div className="try-times" role="group" aria-label="The time to try">
-              <span>Or see another time:</span>
-              <button type="button" className="text-button" aria-pressed={when === "now"} onClick={() => { setWhen("now"); restart(); }}>Right now</button>
-              {otherTimes.map(time => (
-                <button key={time.id} type="button" className="text-button" aria-pressed={when === time.id} onClick={() => { setWhen(time.id); restart(); }}>{time.label}</button>
-              ))}
-            </div>
           </div>
-          <p className="lead">OutRN starts with the time you have. An hour gets you one good stop nearby. Give it longer and it goes farther and strings stops together, so the time is used instead of left over.</p>
+          <p className="lead">An hour gets you one good stop nearby. Give it longer and OutRN goes farther and strings stops together, so the time is used instead of left over.</p>
         </div>
 
         <div className="board">
           {picks.length > 0 && <div className="board-bar">
             <h3>{heading}</h3>
             <span className="stamp">Examples</span>
-            <p>{fitCount} of {examplePlaces.length} places are in reach from {formatClock(nowMin)}.</p>
+            <p>Pick one to see it worked out.</p>
             {planCount > 3 && <button type="button" className="button button-small button-outline" onClick={() => { setPage(result.page + 1); setChosen(null); }}>{moreLabel}</button>}
           </div>}
-          <ol className="tickets" aria-label={heading}>
+          <ol className="tickets" aria-label={heading} key={arrived ? "yours" : "example"}>
             {picks.map(pick => <li key={pick.id}><Ticket plan={pick} selected={pick === selected} onSelect={() => setChosen(pick.id)} /></li>)}
           </ol>
 
@@ -196,19 +233,19 @@ export default function RightNow() {
             {fitCount === 0 && <button type="button" className="button" onClick={() => { setWhen("fri-night"); restart(); }}>Try Friday at 9 PM</button>}
           </div>}
           {planCount > 0 && planCount < 3 && <p className="board-note">
-            <span>Only {planCount === 1 ? "one plan makes" : "two plans make"} good use of {span.words} from here, so that’s what you see. OutRN doesn’t pad the list.</span>
+            <span>{planCount === 1 ? "One plan makes" : "Two plans make"} good use of {span.words} from here. Try another length of time to see more.</span>
           </p>}
 
+          {selected && <Worked plan={selected} nowMin={nowMin} windowMin={windowMin} />}
+
           <div className="board-foot">
+            <p><Roll text={String(fitCount)} /> of {examplePlaces.length} example places are in reach from {formatClock(nowMin)}. {date ? "The places are examples, and the times are worked out from your clock." : `The places are examples, shown for ${moment!.label}.`}</p>
             {misses.length > 0 && <details>
-              <summary>{misses.length} places are out{missSummary ? `: ${missSummary}` : ""}</summary>
+              <summary>OutRN ruled out {misses.length}{missSummary ? `: ${missSummary}` : ""}</summary>
               <ul>{misses.map(miss => <li key={miss.place.id}><span>{miss.place.name}</span><span>{miss.detail}</span></li>)}</ul>
             </details>}
-            <p>{date ? "These are invented example places, not live listings. The times are worked out from your clock." : `These are invented example places, not live listings, shown for ${moment!.label}.`}</p>
           </div>
         </div>
-
-        {selected && <Worked plan={selected} nowMin={nowMin} windowMin={windowMin} />}
       </div>
     </section>
   );

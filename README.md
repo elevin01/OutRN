@@ -20,24 +20,32 @@ Use Node 22.13 or later. Run `npm ci`, then `npm run dev`.
 
 After editing the page, run `npm run build:pages` and commit the changed source **and** generated `index.html` / `site-assets/`. Open a PR with the changes; after merging to `main`, the existing GitHub Pages deployment publishes these files. The build prerenders the landing page, so its content is present before JavaScript loads. Assets use the `/OutRN/` base path.
 
-`app/page.tsx` composes the page and `app/globals.css` styles it; every color, size and radius is a token at the top of that file. `app/phone-demo.tsx` is the phone in the hero, `app/right-now.tsx` is the live demo, `app/feasibility.ts` holds its example places and clock arithmetic, and `app/waitlist-form.tsx` is the Formspree form. `web/` contains the browser entry, prerender entry, and configuration. Older server prototype files remain in the repository but are not imported by the Pages build. [docs/DESIGN.md](docs/DESIGN.md) records the design decisions.
+`app/page.tsx` composes the page and `app/globals.css` styles it; every color, size and radius is a token at the top of that file. `app/phone-demo.tsx` is the phone in the hero, `app/right-now.tsx` is the live demo, `app/steps.tsx` is the three steps and their scroll scene, `app/feasibility.ts` holds its example places and clock arithmetic, and `app/waitlist-form.tsx` is the Formspree form. `web/` contains the browser entry, prerender entry, and configuration. Older server prototype files remain in the repository but are not imported by the Pages build. [docs/DESIGN.md](docs/DESIGN.md) records the design decisions.
 
 OutRN is always free to use. Opening the app will surface at least three worthwhile nearby options immediately; time and budget filters are optional. Prices on the example picks refer to venue or activity costs, not an OutRN fee.
 
 ## The page
 
-Five sections: the hero with a phone showing example picks the way the app lays them out, a live demo, the three steps, how OutRN labels what it knows, and the waitlist.
+Five sections: the hero with a phone showing example picks the way the app lays them out, a live demo, the three steps, what OutRN checks before it stamps a pick Go now, and the waitlist.
 
-The live demo reads the visitor's clock, takes how long they are free (one, two, three or five hours), and plans that time from 31 invented example places. Each place has a position, so the demo knows how long it takes to get from one to the next. The places range from a five-minute coffee to a beach half an hour away by subway, and some have fixed start times (a film, a comedy show, a yoga class).
+The live demo reads the visitor's clock, takes how long they are free (one, two, three or five hours), and plans that time from 31 example places. Each place has a position, so the demo knows how long it takes to get from one to the next. The places range from a five-minute coffee to a beach half an hour away by subway, and some have fixed start times (a film, a comedy show, a yoga class).
 
 - **The plan grows with the time.** An hour is one stop within a 12-minute walk. Longer stretches reach farther (up to 40 minutes for five hours) and chain two or three stops that are a short walk apart, so the time is used. A plan that would leave more than a fifth of the time unused is dropped, unless its last stop closes first.
 - **The hour matters too.** Opening hours and start times decide what is possible, and each place has hours when it is at its best (breakfast at the diner, the waterfront before dusk).
 
-The section's heading is the visitor's own situation ("It's 9:42 PM on Wednesday and I've got two hours") and rewrites itself as they change it. The plans are shown as tickets, colored by kind of outing, on a dark band that stays dark in both themes. A multi-stop ticket lists its stops with their times. It shows three plans at a time that share no place, and "Show three others" pages through the rest. Plans with something marked Check first always come after confirmed ones. Places that are out are listed with the reason, and the selected plan is drawn on a timeline with each stop's details. Nothing is padded: at 3 AM it says nothing fits. Visitors can also switch to three preset times. The prerendered HTML has no clock, so it ships on a Saturday 8:00 PM example and switches to the visitor's time on load.
+The section's heading is the visitor's own situation ("It's 9:42 PM on Wednesday and I've got two hours") and rewrites itself as they change it. Two controls sit under it, in the order the heading reads: a menu for the time (right now, or one of three preset times) and the four lengths of free time.
+
+The plans are shown as tickets, colored by kind of outing, on a dark band that stays dark in both themes. A multi-stop ticket lists its stops with their times. It shows three plans at a time that share no place, and "Show three others" pages through the rest. Plans with something marked Check first always come after confirmed ones. Where the tickets stack (phones and narrow windows), the chosen ticket is laid out in full and the other two fold to their title and one figure.
+
+The chosen plan is worked out directly under the tickets: one sentence and a timeline. Each stop's details and what was checked open on request, and so does the list of places that are out, with the reason for each. Nothing is padded: at 3 AM it says nothing fits. The prerendered HTML has no clock, so it ships on a Saturday 8:00 PM example and switches to the visitor's time when the band scrolls into view (at once under reduced motion).
 
 To change the examples, edit the `places` list in `app/feasibility.ts`. Plans are built in `allPlans`, scored in `makePlan` and ordered in `recommend`, all in that file.
 
-The only motion that plays by itself is the headline and phone settling in on load. Everything else answers a tap, and all of it is off under `prefers-reduced-motion`.
+The page has one scroll scene, in the three-steps section: a phone acts the three taps out beside the list, then drops away and leaves the street photo. On a wide window the section pins while scrolling plays it. On a phone nothing is pinned: the photo and phone stick to the top of the window and each step plays its beat as it scrolls up.
+
+The other sections each have one move. The demo band switches from its Saturday example to the visitor's clock when they reach it, with the time rolling over and the picks dealt. The "Before you go" sheet gets its sources attached one by one and then its Go now stamp. The closing headline rises line by line like the opening one.
+
+`app/page-motion.tsx` drives the scroll-linked parts with GSAP (ScrollTrigger and SplitText). It is a separate chunk, fetched only when motion is allowed, and `app/motion-queries.ts` says where each part runs. Under `prefers-reduced-motion`, and without JavaScript, none of it loads and every section is complete as it stands. [docs/DESIGN.md](docs/DESIGN.md) lists every animation and what it is for.
 
 ## Waitlist
 

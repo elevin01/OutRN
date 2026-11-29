@@ -22,7 +22,8 @@ test("the prerendered page carries every section and the Saturday example", asyn
   const html = await readFile("index.html", "utf8");
   for (const id of ["main-content", "try", "waitlist"]) assert.match(html, new RegExp(`id="${id}"`));
   // No clock exists at build time, so the demo is prerendered on its fixed example.
-  assert.match(html, /8:00 PM<\/span> on <!-- -->Saturday/);
+  assert.match(html, /<span class="visually-hidden">8:00 PM<\/span>/);
+  assert.match(html, /<span class="try-day">Saturday<\/span>/);
   assert.match(html, /Three ways to spend it/);
   assert.match(html, /property="og:image" content="https:\/\/elevin01\.github\.io\/OutRN\/public\/og\.png"/);
   await access("public/og.png");
@@ -36,4 +37,40 @@ test("the hero text column cannot collapse on phones", async () => {
   assert.match(rule, /container-type:inline-size/);
   assert.match(rule, /justify-self:stretch/);
   assert.doesNotMatch(css, /\.hero\{[^}]*justify-items:start/);
+});
+test("the three steps are complete without their scroll scene", async () => {
+  const html = await readFile("index.html", "utf8");
+  // The list is in the prerendered page; the phone that acts it out only repeats it.
+  for (const step of ["Open OutRN", "Pick one", "Get directions"]) assert.match(html, new RegExp(`<h3>${step}</h3>`));
+  assert.match(html, /class="steps-phone" aria-hidden="true"/);
+  const phone = html.slice(html.indexOf('class="steps-phone"'), html.indexOf("<figcaption>Example screens"));
+  assert.doesNotMatch(phone, /<(a|button|input)\b|tabindex/);
+});
+test("the scenes are laid out and scripted under the same media queries", async () => {
+  const css = await readFile("app/globals.css", "utf8");
+  const source = await readFile("app/motion-queries.ts", "utf8");
+  const queries = Object.fromEntries([...source.matchAll(/export const (\w+) = "([^"]+)"/g)].map(match => [match[1], match[2]]));
+  assert.deepEqual(Object.keys(queries).sort(), ["motionQuery", "sceneNarrowQuery", "sceneWideQuery"]);
+  for (const name of ["sceneWideQuery", "sceneNarrowQuery"]) {
+    assert.ok(css.includes(`@media ${queries[name]}{`), `globals.css must use ${name} from app/motion-queries.ts`);
+  }
+  // Every scripted motion is off for reduced motion, and so is every CSS one.
+  for (const query of Object.values(queries)) assert.match(query, /prefers-reduced-motion:no-preference/);
+  assert.match(css, /\.steps-phone,\.steps-stage figcaption\{display:none\}/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{[^@]*animation:none!important;transition:none!important/);
+});
+test("the scripted motion is fetched on demand and the page reads without it", async () => {
+  const html = await readFile("index.html", "utf8");
+  assert.doesNotMatch(html, /page-motion/);
+  // The sheet's sources and the closing headline are plain markup until the script arrives.
+  assert.match(html, /<small>From the venue’s website<\/small>/);
+  assert.match(html, /<small>From where you are<\/small>/);
+  assert.match(html, /<h2 id="waitlist-title">Be first to try it where you live\.<\/h2>/);
+});
+test("the page leads with what OutRN does, not with its limits", async () => {
+  const html = await readFile("index.html", "utf8");
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
+  // Wording the page must not fall back into: see the Copy section of docs/DESIGN.md.
+  for (const word of [/guess/i, /\binvented\b/i, /not reported/i, /\bestimate\b/i, /a little short/i, /doesn’t pad/i]) assert.doesNotMatch(text, word);
+  assert.match(html, /<h2 id="honest-title">Go now means go now\.<\/h2>/);
 });
