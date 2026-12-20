@@ -1,6 +1,6 @@
 # OutRN
 
-Public landing page at https://getoutrn.com/. The beta link lives in `app/beta.ts`. The waitlist collects interest in new areas.
+Public landing page at https://getoutrn.com/. The same form handles beta access and requests for new areas.
 
 ## Hosting
 
@@ -26,7 +26,7 @@ OutRN is always free to use. The beta shows nearby options that fit the current 
 
 ## The page
 
-The hero phone previews Idea, Save, Maps, Next and Go Now. The example map stays on-page. The free beta opens via the header, hero, sample plan and footer. The timing demo uses illustrative data and runs entirely in the browser.
+The hero phone previews Idea, Save, Maps, Next and Go Now. The example map stays on-page. The header, hero, sample plan and footer all lead to the area form. The timing demo uses illustrative data and runs entirely in the browser.
 
 The live demo reads the visitor's clock, takes how long they are free (one, two, three or five hours), and plans that time from 31 example places. Each place has a position, so the demo knows how long it takes to get from one to the next. The places range from a five-minute coffee to a beach half an hour away by subway, and some have fixed start times (a film, a comedy show, a yoga class).
 
@@ -49,7 +49,9 @@ The other sections each have one move. The demo band switches from its Saturday 
 
 ## Waitlist
 
-The live form uses the React integration (`@formspree/react`, `useForm`, and `ValidationError`) with `https://formspree.io/f/myeybdge`. Its endpoint is in `web/site-config.json`. It collects `email` and `neighborhood`, with `_gotcha` for Formspree's honeypot, a signup subject, and a source label. The form also has an HTML `action` and `method` for use without JavaScript.
+The live form uses the React integration (`@formspree/react`, `useForm`, and `ValidationError`) with `https://formspree.io/f/myeybdge`. Its endpoint is in `web/site-config.json`. It collects `email` and `neighborhood`, with `_gotcha` for Formspree's honeypot. The subject and source separate covered-area signups from new-area requests. Without JavaScript the native POST still records interest. The interactive confirmation requires JavaScript.
+
+`app/beta.ts` maps area names to the phone app’s shared-area IDs. After a successful supported submission, the browser loads `app/beta-access.tsx` with Open OutRN, Copy link and home-screen steps. Only the area ID travels with the link. Choosing an unlisted city results in a waitlist confirmation. This signup flow controls when visitors see a shareable public URL. Anyone who already has a link can still open it.
 
 Submission disables the submit button, prevents rapid duplicate clicks, keeps entered values on errors, shows field and general errors, and displays success only after Formspree accepts the request. Formspree handles the receiving side; no server or secrets are hosted on GitHub Pages. Manage notifications, domain restrictions, spam settings, quotas, and launch-email delivery in Formspree. The integration does not automatically send launch emails or deduplicate repeat signups.
 
