@@ -4,7 +4,7 @@ Written November 2026 for the landing page redesign. It records what the page is
 
 ## What the page has to do
 
-The page takes visitors directly into the free beta. It shows current coverage and keeps the neighborhood waitlist available for people outside those areas. The phone is an interactive example with Idea, Save, Maps, Next and Go Now.
+All beta entry points lead to the same area and email form. A successful signup shows the chosen area’s link and home-screen steps, or a waitlist confirmation for other areas. The phone is an interactive example with Idea, Save, Maps, Next and Go Now.
 
 The difference is feasibility. Plenty of products list what exists nearby. OutRN works out whether you can arrive, get in and have enough time, and shows where each detail came from. The page demonstrates that instead of describing it: the demo under the hero does the arithmetic on the visitor's own clock.
 
@@ -68,7 +68,7 @@ Level 2 of 3: a marketing page with one signature moment. Added November 2026. E
   - *Phones and narrow windows* (at least 560px tall): nothing is pinned. The photo and phone stick to the top of the window, the steps scroll up underneath with room between them, and each step plays its beat as it arrives and rewinds on the way back.
 - **Demo band, your clock:** the band shows its Saturday example until the visitor reaches it. Then the time in the heading rolls over to their own clock, one character at a time, and their picks are dealt. After that only the characters that change roll: the last digit each minute, the count of places in reach. A newly chosen plan lays its timeline out left to right, in the order it would happen.
 - **Go now, sources then verdict:** as the "Before you go" sheet scrolls in, each detail gets its source attached in turn, and the Go now stamp lands last: the checks, then the result.
-- **Waitlist, the closing headline:** it rises line by line as it arrives, the way the opening headline does on load, so the page opens and closes on the same band of color and the same move. The confirmation after signing up lands like a stamp.
+- **Waitlist, the closing headline:** it rises line by line as it arrives, the way the opening headline does on load, so the page opens and closes on the same band of color and the same move. The confirmation replaces the form and takes keyboard focus.
 - **Everywhere:** buttons and tickets give under a press, the phone photo settles as it swaps, form errors ease in, and the two themes cross-fade (View Transitions API, where supported).
 - **Engine:** GSAP (ScrollTrigger, SplitText) for the scroll-linked parts, in `app/page-motion.tsx`. It is one chunk, fetched after the page is interactive and only when motion is allowed. The clock, the dealt tickets and every state change are React and CSS.
 - **Where things run:** `app/motion-queries.ts` holds the media queries. The scene's two layouts in `app/globals.css` use the same queries written out, and a test keeps them identical.

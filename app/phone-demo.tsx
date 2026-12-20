@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { betaUrl } from "./beta";
 import BrandWordmark from "./brand-wordmark";
 
 const image = (name: string) => `${import.meta.env.BASE_URL}public/images/${name}.webp`;
@@ -101,7 +100,7 @@ export default function PhoneDemo() {
                   <div><dt>Arrive</dt><dd>8:{String(current.walk).padStart(2, "0")} PM</dd></div>
                 </dl>
                 <p>{current.idea}</p>
-                <a className="phone-go" href={betaUrl}>Open OutRN for local picks</a>
+                <a className="phone-go" href="#waitlist">Get local picks</a>
               </div>
             </div>
           ) : (

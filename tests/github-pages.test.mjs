@@ -1,3 +1,4 @@
+import { checkSignup } from "./beta-signup.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
@@ -7,10 +8,8 @@ test("Pages serves a prerendered landing page with subpath-safe assets", async (
   assert.match(html, /aria-label="Got free time\? Try going out Right Now\."/);
   assert.match(html, /action="https:\/\/formspree.io\/f\/myeybdge"/);
   assert.match(html, /name="_gotcha"/);
-  assert.match(html, /Join the waitlist/);
   assert.doesNotMatch(html, /Signups opening soon|disabled=""/);
   assert.match(html, /<input(?=[^>]*name="email")(?=[^>]*required="")[^>]*>/);
-  assert.match(html, /<input(?=[^>]*name="neighborhood")(?=[^>]*required="")[^>]*>/);
   assert.doesNotMatch(html, /chatgpt\.site|\/api\/waitlist|<!--app-html-->/);
   for (const match of html.matchAll(/(?:src|href)="(\/[^"#]+)"/g)) {
     assert.ok(match[1].startsWith("/OutRN/"), match[1]);
@@ -65,7 +64,7 @@ test("the scripted motion is fetched on demand and the page reads without it", a
   // The sheet's sources and the closing headline are plain markup until the script arrives.
   assert.match(html, /<small>From the venue’s website<\/small>/);
   assert.match(html, /<small>From your starting area<\/small>/);
-  assert.match(html, /<h2 id="waitlist-title">Want OutRN in your neighborhood\?<\/h2>/);
+  assert.match(html, /<h2 id="waitlist-title">Is OutRN near you\?<\/h2>/);
 });
 test("the page leads with what OutRN does, not with its limits", async () => {
   const html = await readFile("index.html", "utf8");
@@ -85,17 +84,4 @@ test("the header and footer carry the bird lockup, and the old badge is gone", a
   assert.match(favicon, /#15575a/);
 });
 
-test("beta entry points work without scripts and the waitlist is for new areas", async () => {
-  const page = await readFile("index.html", "utf8");
-  const hero = page.slice(0, page.indexOf('id="try"'));
-  assert.match(hero, /href="https:\/\/outrn-beta\.netlify\.app\/">Open beta<\/a>/);
-  assert.match(hero, /href="https:\/\/outrn-beta\.netlify\.app\/">Try Going Out<\/a>/);
-  assert.match(hero, /Yonkers, Bronxville, White Plains, Smithtown and the Lower East Side/);
-  assert.match(hero, /href="#waitlist">Somewhere else\?/);
-  assert.doesNotMatch(hero, /Join the waitlist|at least three|Launching one neighborhood/);
-  assert.match(hero, /class="phone-go">Go Now/);
-  assert.match(hero, /class="phone-bird"/);
-  assert.match(hero, /Ready now/);
-  assert.match(page, /Want OutRN in your neighborhood\?/);
-  assert.doesNotMatch(page, /Be first to try it|strings stops together/);
-});
+checkSignup("index.html");

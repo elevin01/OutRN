@@ -1,4 +1,3 @@
-import { betaUrl } from "./beta";
 import WaitlistForm from "./waitlist-form";
 import ThemeToggle from "./theme-toggle";
 import PhoneDemo from "./phone-demo";
@@ -16,7 +15,7 @@ export default function Home() {
         <a className="wordmark" href="#" aria-label="OutRN home"><BrandWordmark/></a>
         <div className="nav-actions">
           <ThemeToggle/>
-          <a className="button button-small" href={betaUrl}>Open beta</a>
+          <a className="button button-small" href="#waitlist">Get access</a>
         </div>
       </header>
 
@@ -29,10 +28,10 @@ export default function Home() {
           </h1>
           <p className="hero-sub">Find something worth leaving home for. Pick a mood and OutRN shows you what’s nearby, how long it takes to get there and what’s still open when you arrive.</p>
           <div className="hero-actions">
-            <a className="button" href={betaUrl}>Try Going Out</a>
+            <a className="button" href="#waitlist">Try Going Out</a>
             <a className="text-link" href="#try">See how it picks</a>
           </div>
-          <p className="hero-note">Free beta in Yonkers, Bronxville, White Plains, Smithtown and the Lower East Side. <a href="#waitlist">Somewhere else?</a></p>
+          <p className="hero-note">Free beta in five New York areas. <a href="#waitlist">Check your area</a></p>
         </div>
         <PhoneDemo/>
       </section>
@@ -63,19 +62,13 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="field field-waitlist" id="waitlist" aria-labelledby="waitlist-title">
-      <div className="wrap waitlist-layout">
-        <div className="waitlist-copy">
-          <h2 id="waitlist-title">Want OutRN in your neighborhood?</h2>
-          <p>Tell us where you’d like to go out. We’ll email you when the beta reaches your area.</p>
-        </div>
-        <div className="signup-panel"><WaitlistForm/></div>
-      </div>
+    <section className="field field-waitlist" id="waitlist" tabIndex={-1} aria-labelledby="waitlist-title">
+      <div className="wrap waitlist-layout"><WaitlistForm/></div>
     </section>
 
     <footer className="wrap">
       <a className="wordmark" href="#" aria-label="OutRN, back to top"><BrandWordmark/></a>
-      <a className="text-link" href={betaUrl}>Open the free beta</a>
+      <a className="text-link" href="#waitlist">Get beta access</a>
       <p>© {new Date().getFullYear()} OutRN</p>
     </footer>
 
