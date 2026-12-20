@@ -34,7 +34,12 @@
 }
 
 *{box-sizing:border-box}
-html{background:var(--page);scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+html{background:var(--page);scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+/* Only animate the short trip to the examples. Crossing the pinned scene
+   during a smooth scroll can strand a visitor above the signup form. */
+@media(prefers-reduced-motion:no-preference){
+  html:has(#try:target){scroll-behavior:smooth}
+}
 body{margin:0;background:var(--page);color:var(--text);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
 main{overflow-x:hidden;overflow-x:clip}
 h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}

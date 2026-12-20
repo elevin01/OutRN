@@ -137,9 +137,22 @@ export default function PageMotion() {
         queued = window.setTimeout(() => ScrollTrigger.refresh(), 150);
       });
       main.querySelectorAll(".field-hero, .try").forEach(el => remeasure.observe(el));
-      document.fonts?.ready.then(() => ScrollTrigger.refresh());
+      // A direct #waitlist visit can land before the pinned scene adds its height.
+      // Re-align once after layout, unless the visitor has already moved on.
+      const signup = main.querySelector<HTMLElement>("#waitlist");
+      const atSignup = location.hash === "#waitlist";
+      let mounted = true;
+      document.fonts?.ready.then(() => {
+        if (!mounted) return;
+        ScrollTrigger.refresh();
+        if (atSignup && location.hash === "#waitlist" &&
+            (document.activeElement === document.body || document.activeElement === signup)) {
+          signup?.scrollIntoView({ block: "start", behavior: "instant" });
+        }
+      });
 
       return () => {
+        mounted = false;
         window.clearTimeout(queued);
         remeasure.disconnect();
         split.kill();
