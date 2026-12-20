@@ -108,6 +108,8 @@ export default function PhoneDemo() {
             <>
               <PhoneTop />
               <div className="phone-body">
+                {panel === "idea" && <p className="phone-note" role="status">{current.idea}</p>}
+                {panel === "maps" && <p className="phone-note" role="status">In OutRN, Maps opens directions. Try Go Now to preview this outing.</p>}
                 <div className="phone-pick" aria-live="polite" aria-atomic="true">
                   <p className="phone-kind"><span>{current.kind}</span><span>Ready now</span></p>
                   <p className="phone-title">{current.title}</p>
@@ -136,14 +138,12 @@ export default function PhoneDemo() {
                   Next
                 </button>
               </div>
-              {panel === "idea" && <p className="phone-note" role="status">{current.idea}</p>}
-              {panel === "maps" && <p className="phone-note" role="status">In OutRN, Maps opens directions. Try Go Now to preview this outing.</p>}
               <PhoneTabs />
             </>
           )}
         </div>
       </div>
-      <figcaption>Example picks with illustrative photos. Tap Next, ask the bird for an idea or try Go Now.</figcaption>
+      <figcaption>Sample picks and photos. Tap <strong>Next</strong> to explore.</figcaption>
     </figure>
   );
 }
