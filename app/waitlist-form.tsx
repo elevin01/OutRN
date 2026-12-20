@@ -30,10 +30,10 @@ export default function WaitlistForm() {
     <input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required readOnly={busy} aria-invalid={!!state.errors?.getFieldErrors("email").length} aria-describedby="email-error"/>
     <ValidationError id="email-error" field="email" prefix="Email" errors={state.errors} className="form-error"/>
     <label htmlFor="neighborhood">Your neighborhood or city</label>
-    <input id="neighborhood" name="neighborhood" autoComplete="address-level2" placeholder="e.g. Lower East Side, NYC" maxLength={120} minLength={2} required pattern=".*\S.*" readOnly={busy} aria-invalid={!!state.errors?.getFieldErrors("neighborhood").length} aria-describedby="neighborhood-error"/>
+    <input id="neighborhood" name="neighborhood" autoComplete="address-level2" placeholder="e.g. Astoria, Queens" maxLength={120} minLength={2} required pattern=".*\S.*" readOnly={busy} aria-invalid={!!state.errors?.getFieldErrors("neighborhood").length} aria-describedby="neighborhood-error"/>
     <ValidationError id="neighborhood-error" field="neighborhood" prefix="Neighborhood" errors={state.errors} className="form-error"/>
     <input type="hidden" name="_subject" value="OutRN: early access signup"/>
-    <input type="hidden" name="source" value="OutRN GitHub Pages waitlist"/>
+    <input type="hidden" name="source" value="OutRN area waitlist"/>
     <div className="honeypot" aria-hidden="true"><label htmlFor="website">Leave this empty</label><input id="website" name="_gotcha" tabIndex={-1} autoComplete="off"/></div>
     <button className="button" disabled={busy} type="submit">{busy ? "Joining…" : "Join the waitlist"}</button>
     <div aria-live="polite"><ValidationError errors={state.errors} className="form-error"/>{networkError && <p className="form-error" role="alert">{networkError}</p>}</div>

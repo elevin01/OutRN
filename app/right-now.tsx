@@ -90,7 +90,7 @@ function Worked({ plan, nowMin, windowMin }: { plan: Plan; nowMin: number; windo
 
       {/* The sentence and the timeline carry the plan. The line-by-line checks are one tap away. */}
       <details className="worked-more">
-        <summary>{single ? "See what OutRN checked" : "See each stop and what OutRN checked"}</summary>
+        <summary>{single ? "See the timing and details" : "See the timing for each stop"}</summary>
       {single ? <dl className="checks">
         <div><dt>Can you get there?</dt><dd>{single.travelMin} minutes {single.travelBy === "walk" ? "on foot" : "by subway"}</dd></div>
         <div><dt>{single.endsBy === "show" ? "Does it start after you arrive?" : "Is it open when you arrive?"}</dt><dd>{opening(single)}<small>{single.place.hoursSource}</small></dd></div>
@@ -127,7 +127,7 @@ function Ticket({ plan, selected, onSelect }: { plan: Plan; selected: boolean; o
       <span className="ticket-body">
         <span className="ticket-top">
           <span>{single ? first.place.kind : `${stops.length} stops`}</span>
-          <span className={plan.status === "go" ? "stamp" : "stamp stamp-check"}>{plan.status === "go" ? "Go now" : "Check first"}</span>
+          <span className={plan.status === "go" ? "stamp" : "stamp stamp-check"}>{plan.status === "go" ? "Ready now" : "Check first"}</span>
         </span>
         <strong className="ticket-title">{single ? first.place.name : plan.title}</strong>
         {single ? <span className="ticket-why">{plan.why}.</span> : <span className="ticket-stops">
@@ -212,14 +212,14 @@ export default function RightNow() {
               ))}
             </div>
           </div>
-          <p className="lead">An hour gets you one good stop nearby. Give it longer and OutRN goes farther and strings stops together, so the time is used instead of left over.</p>
+          <p className="lead">Try the time you have against these sample outings. Switch the hour to see which plans still work after the walk.</p>
         </div>
 
         <div className="board">
           {picks.length > 0 && <div className="board-bar">
             <h3>{heading}</h3>
             <span className="stamp">Examples</span>
-            <p>Pick one to see it worked out.</p>
+            <p>Choose one to see the timing.</p>
             {planCount > 3 && <button type="button" className="button button-small button-outline" onClick={() => { setPage(result.page + 1); setChosen(null); }}>{moreLabel}</button>}
           </div>}
           <ol className="tickets" aria-label={heading} key={arrived ? "yours" : "example"}>
@@ -228,7 +228,7 @@ export default function RightNow() {
 
           {picks.length === 0 && <div className="board-empty">
             {fitCount === 0
-              ? <span>None of the {examplePlaces.length} example places fits at {formatClock(nowMin)}. OutRN would tell you that too, instead of sending you to a locked door.</span>
+              ? <span>None of these {examplePlaces.length} examples fits at {formatClock(nowMin)}. Check the beta for local picks.</span>
               : <span>Nothing open now would fill {span.words} from {formatClock(nowMin)}. A shorter stretch has more to offer.</span>}
             {fitCount === 0 && <button type="button" className="button" onClick={() => { setWhen("fri-night"); restart(); }}>Try Friday at 9 PM</button>}
           </div>}
@@ -241,7 +241,7 @@ export default function RightNow() {
           <div className="board-foot">
             <p><Roll text={String(fitCount)} /> of {examplePlaces.length} example places are in reach from {formatClock(nowMin)}. {date ? "The places are examples, and the times are worked out from your clock." : `The places are examples, shown for ${moment!.label}.`}</p>
             {misses.length > 0 && <details>
-              <summary>OutRN ruled out {misses.length}{missSummary ? `: ${missSummary}` : ""}</summary>
+              <summary>The demo ruled out {misses.length}{missSummary ? `: ${missSummary}` : ""}</summary>
               <ul>{misses.map(miss => <li key={miss.place.id}><span>{miss.place.name}</span><span>{miss.detail}</span></li>)}</ul>
             </details>}
           </div>
