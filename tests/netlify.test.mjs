@@ -54,3 +54,18 @@ test("CSS font URLs and every copied photo resolve inside the publish folder", a
     assert.doesNotMatch(await readFile(resolve(publish, "site-assets", name), "utf8"), /\/OutRN\//);
   }
 });
+
+test("beta entry points work without scripts and the waitlist is for new areas", async () => {
+  const page = await readFile(".pages-build/index.html", "utf8");
+  const hero = page.slice(0, page.indexOf('id="try"'));
+  assert.match(hero, /href="https:\/\/outrn-beta\.netlify\.app\/">Open beta<\/a>/);
+  assert.match(hero, /href="https:\/\/outrn-beta\.netlify\.app\/">Try Going Out<\/a>/);
+  assert.match(hero, /Yonkers, Bronxville, White Plains, Smithtown and the Lower East Side/);
+  assert.match(hero, /href="#waitlist">Somewhere else\?/);
+  assert.doesNotMatch(hero, /Join the waitlist|at least three|Launching one neighborhood/);
+  assert.match(hero, /class="phone-go">Go Now/);
+  assert.match(hero, /class="phone-bird"/);
+  assert.match(hero, /Ready now/);
+  assert.match(page, /Want OutRN in your neighborhood\?/);
+  assert.doesNotMatch(page, /Be first to try it|strings stops together/);
+});

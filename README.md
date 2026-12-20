@@ -1,6 +1,6 @@
 # OutRN
 
-Public landing page. GitHub Pages URL: https://elevin01.github.io/OutRN/
+Public landing page at https://getoutrn.com/. The beta link lives in `app/beta.ts`. The waitlist collects interest in new areas.
 
 ## Hosting
 
@@ -22,11 +22,11 @@ After editing the page, run `npm run build:pages` and commit the changed source 
 
 `app/page.tsx` composes the page and `app/globals.css` styles it; every color, size and radius is a token at the top of that file. `app/phone-demo.tsx` is the phone in the hero, `app/right-now.tsx` is the live demo, `app/steps.tsx` is the three steps and their scroll scene, `app/feasibility.ts` holds its example places and clock arithmetic, and `app/waitlist-form.tsx` is the Formspree form. `web/` contains the browser entry, prerender entry, and configuration. Older server prototype files remain in the repository but are not imported by the Pages build. [docs/DESIGN.md](docs/DESIGN.md) records the design decisions.
 
-OutRN is always free to use. Opening the app will surface at least three worthwhile nearby options immediately; time and budget filters are optional. Prices on the example picks refer to venue or activity costs, not an OutRN fee.
+OutRN is always free to use. The beta shows nearby options that fit the current mood and time. Coverage and availability vary. Prices on the example picks refer to venue or activity costs, not an OutRN fee.
 
 ## The page
 
-Five sections: the hero with a phone showing example picks the way the app lays them out, a live demo, the three steps, what OutRN checks before it stamps a pick Go now, and the waitlist.
+The hero phone previews Idea, Save, Maps, Next and Go Now. The example map stays on-page. The free beta opens via the header, hero, sample plan and footer. The timing demo uses illustrative data and runs entirely in the browser.
 
 The live demo reads the visitor's clock, takes how long they are free (one, two, three or five hours), and plans that time from 31 example places. Each place has a position, so the demo knows how long it takes to get from one to the next. The places range from a five-minute coffee to a beach half an hour away by subway, and some have fixed start times (a film, a comedy show, a yoga class).
 
@@ -43,7 +43,7 @@ To change the examples, edit the `places` list in `app/feasibility.ts`. Plans ar
 
 The page has one scroll scene, in the three-steps section: a phone acts the three taps out beside the list, then drops away and leaves the street photo. On a wide window the section pins while scrolling plays it. On a phone nothing is pinned: the photo and phone stick to the top of the window and each step plays its beat as it scrolls up.
 
-The other sections each have one move. The demo band switches from its Saturday example to the visitor's clock when they reach it, with the time rolling over and the picks dealt. The "Before you go" sheet gets its sources attached one by one and then its Go now stamp. The closing headline rises line by line like the opening one.
+The other sections each have one move. The demo band switches from its Saturday example to the visitor's clock when they reach it, with the time rolling over and the picks dealt. The "Before you go" sheet gets its sources attached one by one and then its Ready now stamp. The closing headline rises line by line like the opening one.
 
 `app/page-motion.tsx` drives the scroll-linked parts with GSAP (ScrollTrigger and SplitText). It is a separate chunk, fetched only when motion is allowed, and `app/motion-queries.ts` says where each part runs. Under `prefers-reduced-motion`, and without JavaScript, none of it loads and every section is complete as it stands. [docs/DESIGN.md](docs/DESIGN.md) lists every animation and what it is for.
 

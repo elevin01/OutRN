@@ -4,7 +4,7 @@ Written November 2026 for the landing page redesign. It records what the page is
 
 ## What the page has to do
 
-One job: get a visitor to join the waitlist with their email and neighborhood. To do that it has to answer, in order, what OutRN is, why it is different from a map search, and what happens after signing up.
+The page takes visitors directly into the free beta. It shows current coverage and keeps the neighborhood waitlist available for people outside those areas. The phone is an interactive example with Idea, Save, Maps, Next and Go Now.
 
 The difference is feasibility. Plenty of products list what exists nearby. OutRN works out whether you can arrive, get in and have enough time, and shows where each detail came from. The page demonstrates that instead of describing it: the demo under the hero does the arithmetic on the visitor's own clock.
 
@@ -54,7 +54,7 @@ Added November 2026, after the fourth section's headline told visitors the app w
 - **Say what was checked, not what might be wrong.** "Go now" is the promise. Sources appear as proof ("From the venue's website"), not as confidence ratings. Words the page does not use about itself: guess, estimate, unconfirmed, not reported, invented.
 - **Examples show the product at its best.** An example sheet or ticket has every row filled. Gaps and edge cases belong in the app, not in the pitch.
 - **Label examples plainly and once per section.** "Example" is enough. This stays: the places and photos are not live listings, and the page never implies they are.
-- **Do not contradict the promise.** The hero says at least three things worth doing. No other copy says the visitor might get fewer.
+- **Distinguish sample plans from local results.** The demo shows up to three examples at a time. The beta’s local selection depends on availability.
 - **Stay true.** Reframing is not inventing. No claim goes on the page that the app does not do, and no testimonial, count or rating until there are true ones.
 
 A test (`tests/github-pages.test.mjs`) fails the build if the banned wording returns.
@@ -95,7 +95,7 @@ Added November 2026, from PR #3.
 - **Size:** 40px tall in the header (34px on narrow screens) and 34px in the footer.
 - **Favicon:** the bird alone, petrol teal on pale sky, as approved.
 - **Name in text:** running copy still writes OutRN. Only the drawn lockup is lowercase.
-- **The phone:** the app's own top bar inside the phone mockups still reads OutRN, because it depicts the app.
+- **The phone:** both examples use the app’s bird lockup. The hero uses the bird alone for the Idea button.
 
 ## Not decided here
 

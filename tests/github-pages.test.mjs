@@ -64,23 +64,38 @@ test("the scripted motion is fetched on demand and the page reads without it", a
   assert.doesNotMatch(html, /page-motion/);
   // The sheet's sources and the closing headline are plain markup until the script arrives.
   assert.match(html, /<small>From the venue’s website<\/small>/);
-  assert.match(html, /<small>From where you are<\/small>/);
-  assert.match(html, /<h2 id="waitlist-title">Be first to try it where you live\.<\/h2>/);
+  assert.match(html, /<small>From your starting area<\/small>/);
+  assert.match(html, /<h2 id="waitlist-title">Want OutRN in your neighborhood\?<\/h2>/);
 });
 test("the page leads with what OutRN does, not with its limits", async () => {
   const html = await readFile("index.html", "utf8");
   const text = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
   // Wording the page must not fall back into: see the Copy section of docs/DESIGN.md.
   for (const word of [/guess/i, /\binvented\b/i, /not reported/i, /\bestimate\b/i, /a little short/i, /doesn’t pad/i]) assert.doesNotMatch(text, word);
-  assert.match(html, /<h2 id="honest-title">Go now means go now\.<\/h2>/);
+  assert.match(html, /<h2 id="honest-title">Know before you go\.<\/h2>/);
 });
 test("the header and footer carry the bird lockup, and the old badge is gone", async () => {
   const html = await readFile("index.html", "utf8");
-  assert.equal(html.match(/class="brand-lockup"/g).length, 2);
+  assert.equal(html.match(/class="brand-lockup"/g).length, 4);
   assert.doesNotMatch(html, /brand-rn|brand-out/);
   // The drawing is hidden from assistive technology; the links that hold it carry the name.
   assert.match(html, /<a class="wordmark" href="#" aria-label="OutRN home"><svg class="brand-lockup"[^>]*aria-hidden="true"/);
   assert.match(html, /aria-label="OutRN, back to top"/);
   const favicon = await readFile("public/favicon.svg", "utf8");
   assert.match(favicon, /#15575a/);
+});
+
+test("beta entry points work without scripts and the waitlist is for new areas", async () => {
+  const page = await readFile("index.html", "utf8");
+  const hero = page.slice(0, page.indexOf('id="try"'));
+  assert.match(hero, /href="https:\/\/outrn-beta\.netlify\.app\/">Open beta<\/a>/);
+  assert.match(hero, /href="https:\/\/outrn-beta\.netlify\.app\/">Try Going Out<\/a>/);
+  assert.match(hero, /Yonkers, Bronxville, White Plains, Smithtown and the Lower East Side/);
+  assert.match(hero, /href="#waitlist">Somewhere else\?/);
+  assert.doesNotMatch(hero, /Join the waitlist|at least three|Launching one neighborhood/);
+  assert.match(hero, /class="phone-go">Go Now/);
+  assert.match(hero, /class="phone-bird"/);
+  assert.match(hero, /Ready now/);
+  assert.match(page, /Want OutRN in your neighborhood\?/);
+  assert.doesNotMatch(page, /Be first to try it|strings stops together/);
 });
